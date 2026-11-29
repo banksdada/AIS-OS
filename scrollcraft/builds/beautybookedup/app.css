@@ -111,6 +111,38 @@ a { color: inherit; }
 .bar-cta:active,
 .cta:active { transform: scale(0.97); }
 .cta--large { min-height: 52px; padding: 0 26px; font-size: var(--sc-t-base); }
+.cta--outline {
+  background: transparent;
+  color: var(--sc-ink);
+  border: 1px solid var(--sc-hairline-strong);
+}
+.cta--outline:hover { background: color-mix(in oklab, var(--sc-accent) 8%, transparent); }
+
+.product { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.product__cover {
+  background: #fff; border: 1px solid var(--sc-hairline-strong);
+  border-radius: var(--sc-r-md); overflow: hidden; margin: 0;
+  display: flex; flex-direction: column;
+}
+.product__cover img { width: 100%; height: auto; display: block; }
+.product__cover figcaption {
+  padding: 18px 22px; display: flex; flex-direction: column; gap: 4px;
+  align-items: center; text-align: center;
+}
+.product__cover strong { font-family: var(--sc-font-display); font-size: var(--sc-t-base); }
+.product__cover span { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+.product__copy .sc-body { margin-top: var(--sc-3); }
+.product__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--sc-5); }
+.product__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sc-5); margin-top: var(--sc-6); }
+.product__notes h3 { font-family: var(--sc-font-display); font-size: var(--sc-t-sm); letter-spacing: var(--sc-track-normal); text-transform: uppercase; color: var(--sc-accent); }
+.product__notes ul { margin: var(--sc-2) 0 0; padding-left: 1.1em; }
+.product__notes li { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); margin-bottom: var(--sc-2); }
+.product__fine { margin-top: var(--sc-5); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+@media (max-width: 860px) {
+  .product { grid-template-columns: 1fr; }
+  .product__cover { max-width: 260px; }
+  .product__notes { grid-template-columns: 1fr; gap: var(--sc-4); }
+}
 
 .diary {
   position: fixed;
