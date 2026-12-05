@@ -682,3 +682,13 @@ a { color: inherit; }
   .plans__portrait { width: 100%; max-width: 306px; }
   .plans__list { grid-template-columns: 1fr; }
 }
+
+/* Sharon sits on the surface band as a cut-out: no frame, no shadow. */
+.plans__portrait img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.plans .tag { background: var(--sc-canvas); }
