@@ -705,3 +705,9 @@ a { color: inherit; }
 }
 .plans .tag:not(.tag--popular) { background: var(--sc-canvas); }
 .plans__portrait figcaption { margin-top: 28px; }
+
+/* Phones: the photo stays inside the section, square and centred. */
+@media (max-width: 900px) {
+  .plans__portrait { width: min(100%, 300px); max-width: 300px; margin-inline: auto; }
+  .plans__portrait img { width: 100%; height: auto; max-height: 300px; aspect-ratio: 1 / 1; }
+}
