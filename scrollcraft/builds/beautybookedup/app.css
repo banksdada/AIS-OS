@@ -712,11 +712,11 @@ a { color: inherit; }
   .plans__portrait img { width: 100%; height: auto; max-height: 300px; aspect-ratio: 1 / 1; }
 }
 
-/* Phones: no scroll-driven effects. Sections are plain, images show at once.
-   Revert by deleting this block. */
+/* Phones: the sections below the hero show at once, with no scroll-in
+   animation. The hero keeps its scroll video. Revert by deleting this block. */
 @media (max-width: 860px) {
-  .sc-act--pinned { height: auto !important; }
-  .sc-act--pinned .sc-stage { position: relative !important; top: auto !important; height: 82vh !important; min-height: 420px; }
-  [data-sc-cue], [data-sc-in], [data-sc-stagger] > * { opacity: 1 !important; transform: none !important; }
-  [data-sc-reveal] { clip-path: none !important; }
+  section:not(#top) [data-sc-in],
+  section:not(#top) [data-sc-cue],
+  section:not(#top) [data-sc-stagger] > * { opacity: 1 !important; transform: none !important; }
+  section:not(#top) [data-sc-reveal] { clip-path: none !important; }
 }
