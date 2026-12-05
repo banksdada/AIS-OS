@@ -691,4 +691,4 @@ a { color: inherit; }
   border-radius: 0;
   box-shadow: none;
 }
-.plans .tag { background: var(--sc-canvas); }
+.plans .tag:not(.tag--popular) { background: var(--sc-canvas); }
