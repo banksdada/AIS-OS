@@ -87,11 +87,7 @@ it does not include the chat product.
 - Form delivery: the callback form posts to FormSubmit.co for
   `hello@beautybookedup.co.uk`. The first live submission triggers a confirmation
   email to that inbox; it must be confirmed before submissions will deliver.
-- Booking calendar: Easy!Appointments, self-hosted PHP/MySQL with an official Docker
-  image, GPL v3.0 and Google Calendar sync planned. Deployment files are in
-  `projects/beautybookedup/deploy/`. The consultation section still has an
-  Easy!Appointments placeholder CTA; replace `data-booking-placeholder` if that route
-  goes live. Main "Book a free call" CTAs now use the SuperSaaS consultation link.
+- Booking calendar: the "Book a free call" CTAs use the SuperSaaS consultation link.
 - Standing CTA rule: every Beauty Booked Up microsite and blog article, now and in
   future, must link "Book a free call" to
   `https://www.supersaas.co.uk/schedule/beautybookedup/Consultation` and open it in a
