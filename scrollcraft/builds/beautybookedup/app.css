@@ -683,36 +683,25 @@ a { color: inherit; }
   .plans__list { grid-template-columns: 1fr; }
 }
 
-/* Sharon sits on the surface band as a cut-out: no frame, no shadow. */
-.plans__portrait img {
-  aspect-ratio: auto;
-  object-fit: contain;
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-.plans .tag:not(.tag--popular) { background: var(--sc-canvas); }
-
-/* Sharon framed by a light disc and a fine hairline ring. Flat colour only. */
-.plans__portrait { position: relative; }
-.plans__portrait::before,
-.plans__portrait::after {
+/* Sharon in a circle: photo cropped to a ring, with a thin outer hairline. */
+.plans__portrait { margin: 0; width: 80%; max-width: none; position: relative; }
+.plans__portrait::before {
   content: "";
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  aspect-ratio: 1;
+  inset: -14px;
   border-radius: 50%;
+  border: 1px solid var(--sc-hairline-strong);
   pointer-events: none;
 }
-.plans__portrait::before {
-  top: 4%;
-  width: 80%;
-  background: var(--sc-canvas);
+.plans__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 7px var(--sc-surface), 0 0 0 11px #9E2448;
 }
-.plans__portrait::after {
-  top: calc(4% - 16px);
-  width: calc(80% + 32px);
-  border: 1px solid var(--sc-hairline-strong);
-}
-.plans__portrait img { position: relative; z-index: 1; }
+.plans .tag:not(.tag--popular) { background: var(--sc-canvas); }
+.plans__portrait figcaption { margin-top: 28px; }
