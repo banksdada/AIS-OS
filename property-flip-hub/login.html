@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner sign-in | Sourced</title>
+<meta name="description" content="Owner sign-in for the Sourced property register.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16305a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316305a'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23f4f3ef' stroke-width='1.4'/%3E%3Cpath d='M7 19.5h18M7 13h18' stroke='%23f4f3ef' stroke-width='1.4'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f4f3ef;
+    --surface: #fbfaf7;
+    --wash: #eceae4;
+    --ink: #15181b;
+    --muted: #5b6066;
+    --faint: #5f6367;
+    --line: #d7d5ce;
+    --navy: #16305a;
+    --navy-deep: #0d2040;
+    --danger: #8f3025;
+    --display: "Baskerville", "Hoefler Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Gill Sans", "Gill Sans MT", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--paper); }
+
+  body {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper) 62%, var(--wash) 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+  }
+
+  .page {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+
+  .brand {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-family: var(--display);
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 100%;
+    padding: 38px 38px 32px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 24px 60px -42px rgba(13, 32, 64, 0.42);
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--faint);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .lede {
+    margin: 0 0 26px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .field span {
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  input:focus {
+    border-color: var(--navy);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--navy);
+  }
+
+  .submit {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .submit:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
+
+  .form-error {
+    margin: 0 0 20px;
+    padding: 11px 14px;
+    border: 1px solid var(--danger);
+    background: rgba(143, 48, 37, 0.07);
+    color: #74281f;
+    font-size: 0.85rem;
+  }
+
+  .footnote {
+    margin: 22px 0 0;
+    color: var(--faint);
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  .back {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .back:hover { color: var(--navy); border-color: var(--navy); }
+
+  @media (max-width: 420px) {
+    .card { padding: 30px 24px 26px; }
+    h1 { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="brand" href="/" aria-label="Sourced home">
+    <span class="brand-name">Sourced</span>
+    <span class="brand-sub">Private property acquisitions</span>
+  </a>
+
+  <section class="card" aria-labelledby="login-title">
+    <p class="eyebrow">Owner access</p>
+    <h1 id="login-title">Sign in to the register</h1>
+    <p class="lede">This area holds private addresses, notes and investor offers. It is not part of the public register.</p>
+
+    <!--LOGIN_ERROR-->
+
+    <form method="post" action="/login">
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" autofocus required>
+      </label>
+      <button type="submit" class="submit">Sign in</button>
+    </form>
+
+    <p class="footnote">The session ends after 12 hours, or when you sign out. Repeated failed attempts are paused for ten minutes.</p>
+  </section>
+
+  <a class="back" href="/">Return to the public register</a>
+</main>
+</body>
+</html>

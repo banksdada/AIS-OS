@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner desk | Sourced</title>
+<meta name="description" content="Private owner desk for the Sourced property register.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16305a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316305a'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23f4f3ef' stroke-width='1.4'/%3E%3Cpath d='M7 19.5h18M7 13h18' stroke='%23f4f3ef' stroke-width='1.4'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f4f3ef;
+    --surface: #fbfaf7;
+    --wash: #eceae4;
+    --ink: #15181b;
+    --muted: #5b6066;
+    --faint: #5f6367;
+    --line: #d7d5ce;
+    --line-strong: #b9b7b0;
+    --navy: #16305a;
+    --navy-deep: #0d2040;
+    --available: #2f6b4f;
+    --sold: #7a5a22;
+    --danger: #8f3025;
+    --display: "Baskerville", "Hoefler Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Gill Sans", "Gill Sans MT", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --shell: 1200px;
+    --gutter: 28px;
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--navy); color: var(--paper); }
+
+  a { color: inherit; }
+
+  :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 14px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.84rem;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 20px; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--line);
+    background: rgba(244, 243, 239, 0.95);
+    backdrop-filter: blur(14px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: grid;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .brand-sub {
+    color: var(--muted);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header-actions a,
+  .header-actions button {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.78rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .header-actions a:hover,
+  .header-actions button:hover { color: var(--navy); border-color: var(--navy); }
+
+  main { padding: 44px 0 72px; }
+
+  .intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    color: var(--faint);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .intro p.lede {
+    max-width: 46ch;
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat {
+    padding: 20px 24px 20px 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .stat + .stat { padding-left: 24px; }
+  .stat:last-child { border-right: 0; }
+
+  .stat dt {
+    color: var(--faint);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stat dd {
+    margin: 4px 0 0;
+    font-family: var(--display);
+    font-size: 1.7rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .alert {
+    margin: 22px 0 0;
+    padding: 12px 16px;
+    border: 1px solid var(--danger);
+    background: rgba(143, 48, 37, 0.07);
+    color: #74281f;
+    font-size: 0.86rem;
+  }
+
+  .section { margin-top: 44px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .section-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: right;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  th {
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 15px 14px 15px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th:last-child,
+  td:last-child { padding-right: 0; }
+
+  .cell-title { min-width: 180px; font-weight: 600; }
+  .cell-address { min-width: 210px; color: var(--muted); }
+  .cell-notes { min-width: 190px; color: var(--muted); }
+
+  .sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--faint);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .mono {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .status-available { color: var(--available); }
+  .status-sold { color: var(--sold); }
+
+  .row-action {
+    padding: 5px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: none;
+    color: var(--navy);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .row-action:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+  .row-action:disabled { opacity: 0.45; cursor: wait; }
+
+  .empty {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .offer-message {
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .form-section {
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .add-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    max-width: 880px;
+  }
+
+  .field { display: grid; gap: 7px; margin-bottom: 18px; min-width: 0; }
+  .field-wide { grid-column: 1 / -1; }
+
+  .field span {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .optional { color: var(--faint); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+  }
+
+  textarea { resize: vertical; min-height: 88px; }
+
+  input::placeholder,
+  textarea::placeholder { color: #62666a; }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--navy);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--navy);
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .button {
+    padding: 12px 22px;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .button:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
+  .button:disabled { opacity: 0.6; cursor: wait; }
+
+  .form-status { margin: 0; font-size: 0.82rem; }
+  .form-status.success { color: var(--available); }
+  .form-status.error { color: var(--danger); }
+
+  .footnote {
+    margin: 48px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.74rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .intro { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .intro p.lede { text-align: left; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3) { padding-left: 0; }
+    .stat:nth-child(1),
+    .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .add-form { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .section-note { text-align: left; }
+
+    .table-scroll { overflow: visible; }
+    .table-scroll table,
+    .table-scroll tbody { display: block; width: 100%; }
+    .table-scroll thead { display: none; }
+    .table-scroll tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .table-scroll td {
+      display: block;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+    .table-scroll td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      color: var(--faint);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .table-scroll td.cell-title,
+    .table-scroll td.cell-address,
+    .table-scroll td.cell-notes,
+    .table-scroll td.offer-message,
+    .table-scroll td:last-child { grid-column: 1 / -1; }
+    .table-scroll td:last-child::before { content: none; }
+    .table-scroll td:last-child { margin-top: 2px; }
+    .table-scroll .mono { white-space: normal; }
+  }
+
+  @media (max-width: 460px) {
+    .brand-name { font-size: 1.35rem; }
+    .header-actions { gap: 12px; }
+    .header-actions a { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#properties">Skip to the properties</a>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Sourced public register">
+      <span class="brand-name">Sourced</span>
+      <span class="brand-sub">Owner desk</span>
+    </a>
+    <div class="header-actions">
+      <a href="/">Public register</a>
+      <form method="post" action="/logout">
+        <button type="submit">Sign out</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Private workspace</p>
+      <h1>Register and offers</h1>
+    </div>
+    <p class="lede">Full addresses and notes stay on this page. The public register only ever shows the title, area, guide price and status.</p>
+  </div>
+
+  <dl class="stats">
+    <div class="stat"><dt>Active</dt><dd id="stat-active">0</dd></div>
+    <div class="stat"><dt>Sold</dt><dd id="stat-sold">0</dd></div>
+    <div class="stat"><dt>Offers</dt><dd id="stat-offers">0</dd></div>
+    <div class="stat"><dt>Total offered</dt><dd id="stat-total">£0</dd></div>
+  </dl>
+
+  <div id="page-alert" class="alert" role="alert" hidden></div>
+
+  <section id="properties" class="section" aria-labelledby="properties-title">
+    <div class="section-head">
+      <h2 id="properties-title">Properties</h2>
+      <p class="section-note">Private fields are marked. Only the public columns are published.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ref</th>
+            <th scope="col">Property</th>
+            <th scope="col">Private address</th>
+            <th scope="col">Public area</th>
+            <th scope="col">Guide price</th>
+            <th scope="col">Status</th>
+            <th scope="col">Private notes</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="property-rows" aria-busy="true"></tbody>
+      </table>
+    </div>
+    <p id="properties-empty" class="empty" hidden>No properties yet. Add the first one below.</p>
+  </section>
+
+  <section class="section" aria-labelledby="offers-title">
+    <div class="section-head">
+      <h2 id="offers-title">Offers received</h2>
+      <p class="section-note"><span id="offers-count">0</span> recorded, newest first. This list is never public.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Received</th>
+            <th scope="col">Property</th>
+            <th scope="col">Investor</th>
+            <th scope="col">Offer</th>
+            <th scope="col">Message</th>
+          </tr>
+        </thead>
+        <tbody id="offer-rows" aria-busy="true"></tbody>
+      </table>
+    </div>
+    <p id="offers-empty" class="empty" hidden>No offers yet. Offers sent from the public register appear here.</p>
+  </section>
+
+  <section class="form-section" aria-labelledby="add-title">
+    <div class="section-head">
+      <h2 id="add-title">Add a property</h2>
+      <p class="section-note">The public area is what visitors see. Keep the exact address here.</p>
+    </div>
+
+    <form id="add-form" class="add-form">
+      <label class="field">
+        <span>Title</span>
+        <input name="title" type="text" maxlength="160" placeholder="e.g. Two-bed terrace with scope" required>
+      </label>
+      <label class="field">
+        <span>Guide price (£)</span>
+        <input name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 450000" required>
+      </label>
+      <label class="field field-wide">
+        <span>Private address</span>
+        <input name="address" type="text" maxlength="240" placeholder="e.g. 12 Oak Lane, Leeds LS6 2AB" required>
+      </label>
+      <label class="field">
+        <span>Public area <span class="optional">optional</span></span>
+        <input name="area" type="text" maxlength="80" placeholder="e.g. North Leeds, LS6">
+      </label>
+      <label class="field">
+        <span>Status</span>
+        <select name="status">
+          <option value="active" selected>Active</option>
+          <option value="sold">Sold</option>
+        </select>
+      </label>
+      <label class="field field-wide">
+        <span>Private notes <span class="optional">optional</span></span>
+        <textarea name="notes" maxlength="2000" placeholder="e.g. Needs cosmetic work; chain free; viewing by appointment."></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="button" id="add-btn">Add property</button>
+        <p id="add-status" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <p class="footnote">Owner desk for Sourced. Additions write to <code>properties.json</code> and regenerate the social drafts in <code>content/posts/</code>. If you add an area, that is what the public register and drafts use; otherwise it is derived from the address.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const state = {
+    properties: [],
+    offers: [],
+    summary: { offers_received: 0, total_offered: 0 },
+    busy: false,
+  };
+
+  const money = new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+
+  const els = {
+    propertyRows: document.getElementById("property-rows"),
+    propertiesEmpty: document.getElementById("properties-empty"),
+    offerRows: document.getElementById("offer-rows"),
+    offersEmpty: document.getElementById("offers-empty"),
+    offersCount: document.getElementById("offers-count"),
+    statActive: document.getElementById("stat-active"),
+    statSold: document.getElementById("stat-sold"),
+    statOffers: document.getElementById("stat-offers"),
+    statTotal: document.getElementById("stat-total"),
+    alert: document.getElementById("page-alert"),
+    form: document.getElementById("add-form"),
+    addButton: document.getElementById("add-btn"),
+    addStatus: document.getElementById("add-status"),
+  };
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function formatMoney(value) {
+    const number = Number(value);
+    return Number.isFinite(number) ? money.format(number) : "—";
+  }
+
+  function formatWhen(value) {
+    if (!value) return "—";
+    const date = new Date(String(value));
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  function showAlert(message) {
+    els.alert.textContent = message;
+    els.alert.hidden = false;
+  }
+
+  function clearAlert() {
+    els.alert.textContent = "";
+    els.alert.hidden = true;
+  }
+
+  async function request(path, options) {
+    const response = await fetch(path, options);
+    if (response.status === 401) {
+      window.location.assign("/login");
+      throw new Error("Session expired.");
+    }
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch (error) {
+      payload = null;
+    }
+    if (!response.ok) {
+      throw new Error(
+        payload && payload.error ? payload.error : "Request failed (" + response.status + ")."
+      );
+    }
+    return payload;
+  }
+
+  function statusLabel(property) {
+    const sold = property.status === "sold";
+    const label = element("span", "status " + (sold ? "status-sold" : "status-available"));
+    const dot = element("span", "status-dot");
+    dot.setAttribute("aria-hidden", "true");
+    label.append(
+      dot,
+      document.createTextNode(sold ? "Sold" : "Active")
+    );
+    return label;
+  }
+
+  function propertyTitle(id) {
+    const property = state.properties.find(function (item) {
+      return item.id === id;
+    });
+    return property ? property.title : (id || "Unknown property");
+  }
+
+  function renderProperties() {
+    els.propertyRows.replaceChildren();
+    els.propertyRows.setAttribute("aria-busy", "false");
+    els.propertiesEmpty.hidden = state.properties.length > 0;
+
+    state.properties.forEach(function (property) {
+      const row = document.createElement("tr");
+
+      const ref = element("td", "mono", property.id);
+      ref.dataset.label = "Ref";
+      const title = element("td", "cell-title", property.title);
+      title.dataset.label = "Property";
+      const address = element("td", "cell-address", property.address || "—");
+      address.dataset.label = "Private address";
+      const area = element("td", "", property.area || "—");
+      area.dataset.label = "Public area";
+      const price = element("td", "mono", formatMoney(property.price));
+      price.dataset.label = "Guide price";
+      const status = element("td", "");
+      status.dataset.label = "Status";
+      status.append(statusLabel(property));
+      const notes = element("td", "cell-notes", property.notes || "—");
+      notes.dataset.label = "Private notes";
+
+      const actionCell = element("td", "");
+      const action = element("button", "row-action");
+      action.type = "button";
+      const sold = property.status === "sold";
+      action.textContent = sold ? "Mark active" : "Mark sold";
+      action.addEventListener("click", function () {
+        setStatus(property, sold ? "active" : "sold", action);
+      });
+      actionCell.append(action);
+
+      row.append(ref, title, address, area, price, status, notes, actionCell);
+      els.propertyRows.append(row);
+    });
+  }
+
+  function renderOffers() {
+    els.offerRows.replaceChildren();
+    els.offerRows.setAttribute("aria-busy", "false");
+
+    const offers = state.offers.slice().sort(function (a, b) {
+      return String(b.submitted || "").localeCompare(String(a.submitted || ""));
+    });
+
+    els.offersCount.textContent = String(offers.length);
+    els.offersEmpty.hidden = offers.length > 0;
+
+    offers.forEach(function (offer) {
+      const row = document.createElement("tr");
+
+      const when = element("td", "mono", formatWhen(offer.submitted));
+      when.dataset.label = "Received";
+      const property = element("td", "cell-title", propertyTitle(offer.property_id));
+      property.dataset.label = "Property";
+      property.append(element("span", "sub", offer.property_id || ""));
+
+      const investor = element("td", "");
+      investor.dataset.label = "Investor";
+      investor.append(element("span", "", offer.investor || "Unknown investor"));
+      if (offer.email) {
+        const link = element("a", "sub", offer.email);
+        link.href = "mailto:" + offer.email;
+        investor.append(link);
+      } else {
+        investor.append(element("span", "sub", "No email given"));
+      }
+
+      const amount = element("td", "mono", formatMoney(offer.offer));
+      amount.dataset.label = "Offer";
+      const message = element("td", "offer-message", offer.message || "—");
+      message.dataset.label = "Message";
+
+      row.append(when, property, investor, amount, message);
+      els.offerRows.append(row);
+    });
+  }
+
+  function renderStats() {
+    const active = state.properties.filter(function (property) {
+      return property.status !== "sold";
+    }).length;
+    const sold = state.properties.filter(function (property) {
+      return property.status === "sold";
+    }).length;
+
+    els.statActive.textContent = String(active);
+    els.statSold.textContent = String(sold);
+    els.statOffers.textContent = String(state.summary.offers_received || 0);
+    els.statTotal.textContent = formatMoney(state.summary.total_offered || 0);
+  }
+
+  async function loadAll() {
+    try {
+      const results = await Promise.all([
+        request("/api/admin/properties"),
+        request("/api/offers"),
+        request("/api/summary"),
+      ]);
+
+      state.properties = Array.isArray(results[0]) ? results[0] : [];
+      state.offers = Array.isArray(results[1]) ? results[1] : [];
+      state.summary = results[2] && typeof results[2] === "object"
+        ? results[2]
+        : { offers_received: 0, total_offered: 0 };
+
+      clearAlert();
+      renderProperties();
+      renderOffers();
+      renderStats();
+    } catch (error) {
+      els.propertyRows.setAttribute("aria-busy", "false");
+      els.offerRows.setAttribute("aria-busy", "false");
+      showAlert("The owner desk could not load. " + error.message);
+    }
+  }
+
+  async function setStatus(property, status, button) {
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = "Saving…";
+    try {
+      const updated = await request("/api/properties/" + property.id + "/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: status }),
+      });
+      const index = state.properties.findIndex(function (item) {
+        return item.id === updated.id;
+      });
+      if (index !== -1) state.properties[index] = updated;
+      renderProperties();
+      renderStats();
+      clearAlert();
+    } catch (error) {
+      showAlert("Could not change " + property.id + ": " + error.message);
+      button.disabled = false;
+      button.textContent = original;
+    }
+  }
+
+  els.form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (state.busy) return;
+
+    const data = new FormData(els.form);
+    const payload = {
+      title: String(data.get("title") || "").trim(),
+      address: String(data.get("address") || "").trim(),
+      price: Number(data.get("price")),
+      status: String(data.get("status") || "active"),
+    };
+
+    const area = String(data.get("area") || "").trim();
+    const notes = String(data.get("notes") || "").trim();
+    if (area) payload.area = area;
+    if (notes) payload.notes = notes;
+
+    if (!payload.title || !payload.address || !Number.isFinite(payload.price) || payload.price <= 0) {
+      els.addStatus.textContent = "Title, private address and a guide price above zero are required.";
+      els.addStatus.className = "form-status error";
+      return;
+    }
+
+    state.busy = true;
+    els.addButton.disabled = true;
+    els.addStatus.textContent = "Adding…";
+    els.addStatus.className = "form-status";
+
+    try {
+      const saved = await request("/api/properties", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      els.form.reset();
+      els.addStatus.textContent =
+        "Added " + saved.id + " — " + saved.title + " (" + (saved.area || "area on request") + ").";
+      els.addStatus.className = "form-status success";
+      await loadAll();
+    } catch (error) {
+      els.addStatus.textContent = error.message;
+      els.addStatus.className = "form-status error";
+    } finally {
+      state.busy = false;
+      els.addButton.disabled = false;
+    }
+  });
+
+  loadAll();
+})();
+</script>
+</body>
+</html>

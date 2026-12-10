@@ -1,0 +1,14 @@
+# Local secrets and runtime data — never commit these.
+.admin-auth.json
+.session-secret
+cookies.txt
+
+# Runtime data can contain private addresses and investor PII.
+properties.json
+offers.json
+content/posts/
+
+# Local noise
+__pycache__/
+*.pyc
+.DS_Store

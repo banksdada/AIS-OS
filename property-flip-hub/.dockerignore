@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Never ship local secrets or runtime data in the image.
+.admin-auth.json
+.session-secret
+properties.json
+offers.json
+content/posts/
+
+# Documentation is not needed at runtime.
+README.md
+COOLIFY.md
+.gitignore
