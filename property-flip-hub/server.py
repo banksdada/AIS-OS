@@ -43,6 +43,20 @@ DEAL_ROOM_PATH = BASE_DIR / "deal_room.html"
 ADMIN_PAGE_PATH = BASE_DIR / "admin.html"
 LOGIN_PAGE_PATH = BASE_DIR / "login.html"
 GUIDE_PAGE_PATH = BASE_DIR / "guide.html"
+BLOG_INDEX_PATH = BASE_DIR / "blog.html"
+BLOG_DIR = BASE_DIR / "blog"
+BLOG_SLUGS = (
+    "selling-a-house-uk-process",
+    "uk-property-maintenance-checklist",
+    "prepare-home-for-sale-uk",
+    "what-affects-house-value-uk",
+    "how-much-does-it-cost-to-sell-a-house-uk",
+    "epc-ratings-explained-uk",
+    "damp-in-uk-homes-causes-and-fixes",
+    "leasehold-vs-freehold-uk-explained",
+    "chain-free-property-sales-uk-explained",
+    "first-time-buyer-mistakes-uk",
+)
 ASSETS_DIR = BASE_DIR / "assets"
 ADMIN_AUTH_PATH = DATA_DIR / ".admin-auth.json"
 SESSION_SECRET_PATH = DATA_DIR / ".session-secret"
@@ -844,6 +858,7 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             ".png": "image/png",
             ".gif": "image/gif",
             ".avif": "image/avif",
+            ".css": "text/css; charset=utf-8",
         }
         filename = unquote(name)
         if not re.fullmatch(r"[A-Za-z0-9._-]+", filename) or ".." in filename:
@@ -1057,6 +1072,17 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             self._send_html_file(GUIDE_PAGE_PATH, "guide.html")
             return
 
+        if path == "/blog":
+            self._send_html_file(BLOG_INDEX_PATH, "blog.html")
+            return
+
+        blog_match = re.fullmatch(r"/blog/([a-z0-9-]+)", path)
+        if blog_match and blog_match.group(1) in BLOG_SLUGS:
+            self._send_html_file(
+                BLOG_DIR / f"{blog_match.group(1)}.html", "blog post"
+            )
+            return
+
         if path == "/robots.txt":
             self._send(
                 200,
@@ -1073,17 +1099,24 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/sitemap.xml":
+            sitemap_paths = ["/", "/blog"] + [
+                f"/blog/{slug}" for slug in BLOG_SLUGS
+            ]
+            entries = "".join(
+                "  <url>\n"
+                f"    <loc>https://www.offers.webawesome.co.uk{item}</loc>\n"
+                "    <changefreq>monthly</changefreq>\n"
+                "    <priority>0.8</priority>\n"
+                "  </url>\n"
+                for item in sitemap_paths
+            )
             self._send(
                 200,
                 (
                     '<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                    "  <url>\n"
-                    "    <loc>https://www.offers.webawesome.co.uk/</loc>\n"
-                    "    <changefreq>weekly</changefreq>\n"
-                    "    <priority>1.0</priority>\n"
-                    "  </url>\n"
-                    "</urlset>\n"
+                    + entries
+                    + "</urlset>\n"
                 ).encode("utf-8"),
                 "application/xml; charset=utf-8",
             )

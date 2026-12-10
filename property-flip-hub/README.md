@@ -137,6 +137,9 @@ it is `/data`, so the volume survives redeploys.
 | `login.html` | Owner sign-in page. |
 | `admin.html` | Owner desk: full records, offers inbox, add form. |
 | `guide.html` | Owner guide at `/admin/guide` (signed-in only, `noindex`). |
+| `blog.html` | Guides index at `/blog`. |
+| `blog/<slug>.html` | SEO guide articles at `/blog/<slug>` (see `BLOG_SLUGS` in `server.py`). |
+| `assets/blog.css` | Shared stylesheet for the guides. |
 | `content/posts/<id>.json` | Generated drafts for one property. |
 | `.admin-auth.json` | Salted password hash (created on first run, `600`). |
 | `.session-secret` | Session signing key (created on first run, `600`). |
@@ -279,7 +282,9 @@ you are ready. There are no images or video.
 | `GET` | `/admin` | Owner | Owner desk page. Redirects to `/login` without a session. |
 | `GET` | `/admin/guide` | Owner | Owner guide page (`noindex`). Redirects to `/login` without a session. |
 | `GET` | `/robots.txt` | Public | Allows `/`, disallows owner/API paths, points to the sitemap. |
-| `GET` | `/sitemap.xml` | Public | Single-URL sitemap for the public register. |
+| `GET` | `/sitemap.xml` | Public | Sitemap for the register homepage, guides index and articles. |
+| `GET` | `/blog` | Public | Guides index page. |
+| `GET` | `/blog/<slug>` | Public | Guide article (allow-listed slugs in `server.py`). |
 | `GET` | `/api/admin/properties` | Owner | Full property records, including address and notes. |
 | `POST` | `/api/properties` | Owner | Adds a property, assigns `p<n>`, regenerates drafts. Returns `201`. |
 | `POST` | `/api/properties/<id>/status` | Owner | Updates status and regenerates drafts. |
