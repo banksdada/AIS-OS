@@ -69,16 +69,16 @@ Reset later with: python3 server.py --reset-password
   HTTPS proxy the session cookie is marked `Secure` automatically from
   `X-Forwarded-Proto`; set `SOURCED_SECURE_COOKIE=1` to force it, or `0` to
   disable it while testing over plain HTTP.
-- Offer email notifications (optional, via Resend): set `RESEND_API_KEY` and
-  `SOURCED_NOTIFY_EMAIL` (your inbox) and every new offer emails you the
-  investor, amount and message; if the investor gave an email, they get an
-  acknowledgement too. `SOURCED_FROM_EMAIL` sets the sender (default
-  `Sourced <onboarding@resend.dev>`; that test sender can only deliver to the
-  Resend account owner's address — verify your domain in Resend and set a
-  sending address on it before relying on investor acknowledgements).
+- Offer email notifications (optional, via SMTP): set `SOURCED_SMTP_HOST`,
+  `SOURCED_SMTP_PORT` (587 STARTTLS or 465 implicit TLS), `SOURCED_SMTP_USER`,
+  `SOURCED_SMTP_PASSWORD` and `SOURCED_NOTIFY_EMAIL` (your inbox) and every
+  new offer emails you the investor, amount and message; if the investor
+  gave an email, they get an acknowledgement too. `SOURCED_FROM_EMAIL` sets
+  the sender header (default `Sourced <info@webawesome.co.uk>`). The SMTP
+  password lives only in the deployment environment — never in code or Git.
   Notifications run in a background thread and never fail an offer
-  submission; outcomes are logged as `[notify] ...`. With no key set, the
-  register behaves exactly as before.
+  submission; outcomes are logged as `[notify] ...`. With no SMTP password
+  set, the register behaves exactly as before.
 - The CLI writes files directly and therefore needs no login. Use it only on the
   machine or container that hosts the register.
 

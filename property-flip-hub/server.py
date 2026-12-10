@@ -29,8 +29,10 @@ from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
-import urllib.error
-import urllib.request
+import smtplib
+import ssl
+from email.message import EmailMessage
+from email.utils import parseaddr
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("SOURCED_DATA_DIR") or BASE_DIR).expanduser()
@@ -632,54 +634,80 @@ def offers_summary() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Offer email notifications (optional, via Resend)
+# Offer email notifications (optional, via SMTP)
 # ---------------------------------------------------------------------------
 
-def _resend_send(to_addresses, subject: str, text_body: str) -> bool:
-    """Send one plain-text email through Resend. Never raises."""
-    api_key = _as_text(os.environ.get("RESEND_API_KEY"))
+def _send_email(to_addresses, subject: str, text_body: str) -> bool:
+    """Send one plain-text email through the configured SMTP server.
+
+    Settings (all environment variables):
+      SOURCED_SMTP_HOST      submission host, e.g. smtp.example.co.uk
+      SOURCED_SMTP_PORT      587 (STARTTLS) or 465 (implicit TLS); default 587
+      SOURCED_SMTP_USER      mailbox username (default info@webawesome.co.uk)
+      SOURCED_SMTP_PASSWORD  mailbox password — only ever set in the
+                             deployment environment, never in code or Git
+      SOURCED_FROM_EMAIL     sender header (default Sourced <info@...>)
+    Never raises; returns False when mail is not configured.
+    """
+    password = _as_text(os.environ.get("SOURCED_SMTP_PASSWORD"))
+    host = _as_text(os.environ.get("SOURCED_SMTP_HOST"))
     recipients = [_as_text(address) for address in to_addresses]
     recipients = [address for address in recipients if address]
-    if not api_key or not recipients:
+    if not password or not host or not recipients:
         return False
-    sender = _as_text(os.environ.get("SOURCED_FROM_EMAIL")) or (
-        "Sourced <onboarding@resend.dev>"
-    )
-    payload = {
-        "from": sender,
-        "to": recipients,
-        "subject": subject,
-        "text": text_body,
-    }
-    request = urllib.request.Request(
-        "https://api.resend.com/emails",
-        data=json.dumps(payload).encode("utf-8"),
-        method="POST",
-    )
-    request.add_header("Authorization", f"Bearer {api_key}")
-    request.add_header("Content-Type", "application/json")
-    request.add_header("User-Agent", "SourcedDealRoom/1.0")
     try:
-        with urllib.request.urlopen(request, timeout=8) as response:
-            print(f"[notify] email to {', '.join(recipients)} -> {response.status}")
-            return True
-    except urllib.error.HTTPError as exc:
-        detail = exc.read()[:300].decode("utf-8", "ignore")
-        print(f"[notify] Resend rejected ({exc.code}): {detail}")
-    except Exception as exc:  # network down etc. — notification must not break offers
-        print(f"[notify] email failed: {exc}")
-    return False
+        port = int(_as_text(os.environ.get("SOURCED_SMTP_PORT")) or "587")
+    except ValueError:
+        port = 587
+    username = _as_text(os.environ.get("SOURCED_SMTP_USER")) or (
+        "info@webawesome.co.uk"
+    )
+    sender = _as_text(os.environ.get("SOURCED_FROM_EMAIL")) or (
+        "Sourced <info@webawesome.co.uk>"
+    )
+    _, sender_addr = parseaddr(sender)
+    if not sender_addr:
+        sender_addr = username
+
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = ", ".join(recipients)
+    message["Subject"] = subject
+    message.set_content(text_body)
+
+    context = ssl.create_default_context()
+    try:
+        if port == 465:
+            smtp = smtplib.SMTP_SSL(
+                host, port, context=context, timeout=10
+            )
+        else:
+            smtp = smtplib.SMTP(host, port, timeout=10)
+            smtp.ehlo()
+            if "starttls" in smtp.esmtp_features:
+                smtp.starttls(context=context)
+                smtp.ehlo()
+        smtp.login(username, password)
+        smtp.send_message(
+            message, from_addr=sender_addr, to_addrs=recipients
+        )
+        smtp.quit()
+        print(f"[notify] email to {', '.join(recipients)} -> sent via SMTP")
+        return True
+    except Exception as exc:  # mail must never break offer submission
+        print(f"[notify] SMTP email failed: {exc}")
+        return False
 
 
 def notify_new_offer(record: dict) -> None:
     """Email the owner about a new offer; acknowledge the investor if possible.
 
-    Runs in a background thread. Disabled unless RESEND_API_KEY and
-    SOURCED_NOTIFY_EMAIL are set, so the register works exactly as before
-    with no mail configuration.
+    Runs in a background thread. Disabled unless SOURCED_SMTP_PASSWORD (and
+    host) are set, so the register works exactly as before with no mail
+    configuration.
     """
     try:
-        if not _as_text(os.environ.get("RESEND_API_KEY")):
+        if not _as_text(os.environ.get("SOURCED_SMTP_PASSWORD")):
             return
         notify_to = _as_text(os.environ.get("SOURCED_NOTIFY_EMAIL"))
         investor_email = _as_text(record.get("email"))
@@ -716,7 +744,7 @@ def notify_new_offer(record: dict) -> None:
                     "Open the owner desk to review it: /admin",
                 ]
             )
-            _resend_send(
+            _send_email(
                 [notify_to], f"New offer {amount} — {title}{where}", body
             )
 
@@ -731,7 +759,7 @@ def notify_new_offer(record: dict) -> None:
                     "is reviewed. Nothing is binding until terms are agreed.",
                 ]
             )
-            _resend_send(
+            _send_email(
                 [investor_email], "We received your offer — Sourced", body
             )
     except Exception as exc:  # never surface notification errors to investors

@@ -42,20 +42,21 @@ Add these in the resource's **Environment** tab. Never put them in Git.
 | --- | --- |
 | `SOURCED_ADMIN_PASSWORD` | A long random password. Generate one with `openssl rand -base64 24`. |
 | `SOURCED_SECURE_COOKIE` | `1` when the public URL is HTTPS. |
-| `RESEND_API_KEY` | Optional. Enables offer email notifications. |
+| `SOURCED_SMTP_HOST` | Optional. Submission host, e.g. `smtp.enmail.co`. |
+| `SOURCED_SMTP_PORT` | Optional. `587` (STARTTLS) or `465` (implicit TLS). |
+| `SOURCED_SMTP_USER` | Optional. Mailbox username, e.g. `info@webawesome.co.uk`. |
+| `SOURCED_SMTP_PASSWORD` | Optional. Mailbox password — set it only in Coolify, never in Git. |
 | `SOURCED_NOTIFY_EMAIL` | Optional. Inbox that receives a notification per new offer. |
-| `SOURCED_FROM_EMAIL` | Optional sender, e.g. `Sourced <offers@webawesome.co.uk>` once your domain is verified in Resend. |
+| `SOURCED_FROM_EMAIL` | Optional sender, e.g. `Sourced <info@webawesome.co.uk>` (the default). |
 
 `SOURCED_DATA_DIR=/data` is already set in the image. Only override it if you
 also move the volume mount to the same path.
 
-With `RESEND_API_KEY` + `SOURCED_NOTIFY_EMAIL` set, each new offer sends the
-owner an email (investor, amount, message) and, when the investor provided an
-email address, an acknowledgement. The default sender
-`onboarding@resend.dev` can only deliver to the Resend account owner's
-address, so investor acknowledgements need a verified sending domain: verify
-`webawesome.co.uk` in Resend (adds DKIM/SPF DNS records), then set
-`SOURCED_FROM_EMAIL` to an address on that domain. Notification failures are
+With the `SOURCED_SMTP_*` variables and `SOURCED_NOTIFY_EMAIL` set, each new
+offer sends the owner an email (investor, amount, message) and, when the
+investor provided an email address, an acknowledgement — all through your
+own mailbox's SMTP server (STARTTLS on 587, implicit TLS on 465). Set the
+password only in Coolify's Environment tab. Notification failures are
 logged as `[notify] ...` in the container log and never block an offer.
 
 If you skip `SOURCED_ADMIN_PASSWORD`, the first boot generates a password and
