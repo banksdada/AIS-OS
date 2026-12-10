@@ -29,6 +29,8 @@ from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
+import urllib.error
+import urllib.request
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("SOURCED_DATA_DIR") or BASE_DIR).expanduser()
@@ -630,6 +632,113 @@ def offers_summary() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Offer email notifications (optional, via Resend)
+# ---------------------------------------------------------------------------
+
+def _resend_send(to_addresses, subject: str, text_body: str) -> bool:
+    """Send one plain-text email through Resend. Never raises."""
+    api_key = _as_text(os.environ.get("RESEND_API_KEY"))
+    recipients = [_as_text(address) for address in to_addresses]
+    recipients = [address for address in recipients if address]
+    if not api_key or not recipients:
+        return False
+    sender = _as_text(os.environ.get("SOURCED_FROM_EMAIL")) or (
+        "Sourced <onboarding@resend.dev>"
+    )
+    payload = {
+        "from": sender,
+        "to": recipients,
+        "subject": subject,
+        "text": text_body,
+    }
+    request = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+    )
+    request.add_header("Authorization", f"Bearer {api_key}")
+    request.add_header("Content-Type", "application/json")
+    request.add_header("User-Agent", "SourcedDealRoom/1.0")
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            print(f"[notify] email to {', '.join(recipients)} -> {response.status}")
+            return True
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:300].decode("utf-8", "ignore")
+        print(f"[notify] Resend rejected ({exc.code}): {detail}")
+    except Exception as exc:  # network down etc. — notification must not break offers
+        print(f"[notify] email failed: {exc}")
+    return False
+
+
+def notify_new_offer(record: dict) -> None:
+    """Email the owner about a new offer; acknowledge the investor if possible.
+
+    Runs in a background thread. Disabled unless RESEND_API_KEY and
+    SOURCED_NOTIFY_EMAIL are set, so the register works exactly as before
+    with no mail configuration.
+    """
+    try:
+        if not _as_text(os.environ.get("RESEND_API_KEY")):
+            return
+        notify_to = _as_text(os.environ.get("SOURCED_NOTIFY_EMAIL"))
+        investor_email = _as_text(record.get("email"))
+        if not notify_to and not investor_email:
+            return
+
+        property_record = next(
+            (
+                item
+                for item in load_properties()
+                if str(item.get("id")) == str(record.get("property_id"))
+            ),
+            {},
+        )
+        title = _as_text(property_record.get("title")) or str(
+            record.get("property_id") or "a property"
+        )
+        area = public_area(property_record) if property_record else ""
+        amount = format_price(record.get("offer"))
+        where = f" ({area})" if area and area != UNKNOWN_AREA else ""
+
+        if notify_to:
+            body = "\n".join(
+                [
+                    f"New offer received for {title}{where}.",
+                    "",
+                    f"Investor: {_as_text(record.get('investor')) or '—'}",
+                    f"Email: {investor_email or '—'}",
+                    f"Offer: {amount}",
+                    f"Submitted: {record.get('submitted', '—')}",
+                    "",
+                    _as_text(record.get("message")) or "(no message)",
+                    "",
+                    "Open the owner desk to review it: /admin",
+                ]
+            )
+            _resend_send(
+                [notify_to], f"New offer {amount} — {title}{where}", body
+            )
+
+        if investor_email:
+            body = "\n".join(
+                [
+                    f"Thank you — your offer of {amount} for {title}{where} "
+                    "has been received.",
+                    "",
+                    "The vendor reviews offers in the order received and will "
+                    "be in touch. The exact address is shared once an offer "
+                    "is reviewed. Nothing is binding until terms are agreed.",
+                ]
+            )
+            _resend_send(
+                [investor_email], "We received your offer — Sourced", body
+            )
+    except Exception as exc:  # never surface notification errors to investors
+        print(f"[notify] failed: {exc}")
+
+
+# ---------------------------------------------------------------------------
 # HTTP server
 # ---------------------------------------------------------------------------
 
@@ -975,7 +1084,11 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
                         {"error": "Too many offers submitted. Try again later."},
                     )
                     return
-                self._send_json(201, submit_offer(self._read_json_object()))
+                record = submit_offer(self._read_json_object())
+                threading.Thread(
+                    target=notify_new_offer, args=(record,), daemon=True
+                ).start()
+                self._send_json(201, record)
                 return
 
             status_match = re.fullmatch(r"/api/properties/(p\d+)/status", path)

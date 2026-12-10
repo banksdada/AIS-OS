@@ -42,9 +42,21 @@ Add these in the resource's **Environment** tab. Never put them in Git.
 | --- | --- |
 | `SOURCED_ADMIN_PASSWORD` | A long random password. Generate one with `openssl rand -base64 24`. |
 | `SOURCED_SECURE_COOKIE` | `1` when the public URL is HTTPS. |
+| `RESEND_API_KEY` | Optional. Enables offer email notifications. |
+| `SOURCED_NOTIFY_EMAIL` | Optional. Inbox that receives a notification per new offer. |
+| `SOURCED_FROM_EMAIL` | Optional sender, e.g. `Sourced <offers@webawesome.co.uk>` once your domain is verified in Resend. |
 
 `SOURCED_DATA_DIR=/data` is already set in the image. Only override it if you
 also move the volume mount to the same path.
+
+With `RESEND_API_KEY` + `SOURCED_NOTIFY_EMAIL` set, each new offer sends the
+owner an email (investor, amount, message) and, when the investor provided an
+email address, an acknowledgement. The default sender
+`onboarding@resend.dev` can only deliver to the Resend account owner's
+address, so investor acknowledgements need a verified sending domain: verify
+`webawesome.co.uk` in Resend (adds DKIM/SPF DNS records), then set
+`SOURCED_FROM_EMAIL` to an address on that domain. Notification failures are
+logged as `[notify] ...` in the container log and never block an offer.
 
 If you skip `SOURCED_ADMIN_PASSWORD`, the first boot generates a password and
 prints it once in the deployment logs. Setting the variable is cleaner and means
