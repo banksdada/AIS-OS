@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner guide | Sourced</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16305a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%2316305a'/%3E%3Cpath d='M13 32V20a7 7 0 0 1 14 0v12' fill='none' stroke='%23f4f3ef' stroke-width='3'/%3E%3Cpath d='M9 32h22' stroke='%23f4f3ef' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f4f3ef;
+    --surface: #fbfaf7;
+    --wash: #eceae4;
+    --ink: #15181b;
+    --muted: #5b6066;
+    --faint: #5f6367;
+    --line: #d7d5ce;
+    --line-strong: #b9b7b0;
+    --navy: #16305a;
+    --navy-deep: #0d2040;
+    --display: "Baskerville", "Hoefler Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Gill Sans", "Gill Sans MT", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --shell: 900px;
+    --gutter: 28px;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--navy); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: var(--wash);
+    padding: 1px 5px;
+  }
+
+  .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 60;
+    padding: 10px 14px; background: var(--navy); color: #fff; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .site-header { border-bottom: 1px solid var(--line); background: rgba(244, 243, 239, 0.94); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { flex: none; display: block; width: 42px; height: 42px; }
+  .brand-mark svg { display: block; width: 100%; height: 100%; }
+  .brand-text { display: flex; flex-direction: column; gap: 2px; }
+  .brand-name { font-family: var(--display); font-size: 1.6rem; font-style: italic; font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; color: var(--ink); }
+  .brand-sub { color: var(--muted); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .header-actions a, .header-actions button {
+    padding: 0; border: 0; border-bottom: 1px solid var(--line-strong);
+    background: none; color: var(--muted); font: inherit; font-size: 0.78rem; text-decoration: none; cursor: pointer;
+  }
+  .header-actions a:hover, .header-actions button:hover { color: var(--navy); border-color: var(--navy); }
+
+  main { padding-top: 44px; padding-bottom: 72px; }
+  .intro { margin-bottom: 12px; }
+  .eyebrow { margin: 0 0 10px; color: var(--faint); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  h1 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+  .lede { max-width: 62ch; margin: 0; color: var(--muted); }
+
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { margin-top: 26px; }
+  h2 { margin: 0 0 12px; font-family: var(--display); font-size: 1.55rem; font-weight: 400; letter-spacing: -0.01em; }
+  p, li { max-width: 68ch; }
+  ul, ol { margin: 10px 0; padding-left: 22px; }
+  li + li { margin-top: 5px; }
+  .note { border-left: 3px solid var(--navy); background: var(--surface); padding: 12px 16px; margin: 14px 0; }
+  .note p { margin: 0; }
+
+  .table-scroll { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 0.78rem; }
+  footer .shell { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+  @media (max-width: 640px) {
+    :root { --gutter: 20px; }
+    .header-actions { gap: 12px; }
+    .header-actions a:not(.desk-link) { display: none; }
+    .brand-name { font-size: 1.35rem; }
+    .brand-mark { width: 36px; height: 36px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#guide">Skip to the guide</a>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Sourced public register">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="4" fill="#16305a"/><path d="M13 32V20a7 7 0 0 1 14 0v12" fill="none" stroke="#f4f3ef" stroke-width="2.4"/><path d="M13 21h14" stroke="#f4f3ef" stroke-width="1.5" opacity="0.75"/><path d="M10 32h20" stroke="#f4f3ef" stroke-width="2.4"/><circle cx="23.5" cy="26.5" r="1.4" fill="#f4f3ef"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">Sourced</span>
+        <span class="brand-sub">Owner desk</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="desk-link" href="/admin">Owner desk</a>
+      <a href="/">Public register</a>
+      <form method="post" action="/logout">
+        <button type="submit">Sign out</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="guide">
+  <div class="intro">
+    <p class="eyebrow">Private workspace</p>
+    <h1>Owner guide</h1>
+    <p class="lede">How to run the register: signing in, adding and updating properties, handling offers, and the limits to work around. This page is only visible while you are signed in.</p>
+  </div>
+
+  <section aria-labelledby="signin">
+    <h2 id="signin">Signing in</h2>
+    <ol>
+      <li>Go to <code>/login</code> on the live domain and enter the owner password.</li>
+      <li>Your session lasts 12 hours. Use <strong>Sign out</strong> (top right) on shared devices.</li>
+      <li>Wrong passwords are throttled: 10 failures from one address pause further attempts for 10 minutes.</li>
+    </ol>
+    <div class="note">
+      <p>Forgotten the password? Change <code>SOURCED_ADMIN_PASSWORD</code> in Coolify (sourced app → Environment), then redeploy. The environment value always wins over any stored password. Always sign in over the HTTPS domain — over plain HTTP the secure session cookie will not stick.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="adding">
+    <h2 id="adding">Adding a property</h2>
+    <p>On the owner desk, complete the <strong>Add a property</strong> form:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Field</th><th scope="col">What to enter</th></tr></thead>
+        <tbody>
+          <tr><td>Title</td><td>Short public description, e.g. “Two-bed terrace with scope”. This is what the public sees.</td></tr>
+          <tr><td>Guide price</td><td>Asking price in pounds, numbers only (e.g. 450000).</td></tr>
+          <tr><td>Private address</td><td>Full street address. Stored privately — never shown on the public register or in social drafts.</td></tr>
+          <tr><td>Public area <span aria-hidden="true">(optional)</span></td><td>Area label shown publicly. Leave blank to derive it safely from the address (postcode district, or the town in the address).</td></tr>
+          <tr><td>Private notes</td><td>Condition, access, refurbishment estimates, vendor constraints. Owner desk only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>The new listing appears on the public register immediately, and a social draft (Instagram, Facebook, TikTok) is generated using the area only — check the area label is what you want the world to see.</li>
+      <li>New properties get the next reference (p1, p2, …). References are how offers link back to a property.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="updating">
+    <h2 id="updating">Updating a listing</h2>
+    <ul>
+      <li><strong>Mark sold / mark active:</strong> use the button at the right of the property's row. The public register and the social draft update at once — no redeploy needed.</li>
+      <li><strong>No edit or delete yet:</strong> to fix a typo or change a price, either mark the old listing sold and add a corrected one, or edit <code>/data/properties.json</code> from the Coolify container terminal (the server re-reads it on every request).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="offers">
+    <h2 id="offers">Offers and email</h2>
+    <ul>
+      <li>Every offer lands in the <strong>offers inbox</strong> at the bottom of the owner desk: investor name, email (if given), amount, message and timestamp.</li>
+      <li>Each new offer also emails <code>info@webawesome.co.uk</code> via SMTP (mail.enmail.co), and the investor gets an acknowledgement if they provided an email address.</li>
+      <li>Nothing is sent automatically to the investor beyond that acknowledgement. Reply from the info@ mailbox, verify identity and proof of funds, then share the exact address.</li>
+      <li>If mail ever fails it is logged as <code>[notify] …</code> in the container log; offers themselves are never blocked by mail problems.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy rules</h2>
+    <ul>
+      <li>The public register shows only title, area, guide price and status. Exact addresses and notes never leave the owner desk.</li>
+      <li>Social drafts use the public area only — but double-check the derived area before posting a draft anywhere.</li>
+      <li>Investor details are visible only to you. The public page shows aggregate counts only.</li>
+      <li>Release the exact address only after an offer is reviewed, per the wording on the site.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="backups">
+    <h2 id="backups">Backups</h2>
+    <p>Everything lives on the Coolify volume mounted at <code>/data</code>: <code>properties.json</code>, <code>offers.json</code>, generated drafts, and the session secret. Back up that volume (Coolify backup or a host snapshot) and test a restore — it contains private addresses and investor details, so treat copies as sensitive.</p>
+  </section>
+
+  <section aria-labelledby="troubleshooting">
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause / fix</th></tr></thead>
+        <tbody>
+          <tr><td>Login loops back to sign-in</td><td>You are on plain HTTP, so the secure cookie is dropped. Use the https:// domain.</td></tr>
+          <tr><td>“Incorrect password”, then locked out</td><td>Throttling after repeated failures — wait 10 minutes, or reset via the Coolify env var.</td></tr>
+          <tr><td>Change not visible publicly</td><td>Hard-refresh the public page (admin changes apply immediately; browsers may cache).</td></tr>
+          <tr><td>No notification email</td><td>Check the container log for <code>[notify]</code> lines and confirm the <code>SOURCED_SMTP_*</code> env vars in Coolify.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">
+    <span>Sourced · private property acquisitions</span>
+    <span>Owner guide — visible only while signed in.</span>
+  </div>
+</footer>
+</body>
+</html>

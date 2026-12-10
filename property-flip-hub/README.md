@@ -133,9 +133,10 @@ it is `/data`, so the volume survives redeploys.
 | `add_property.py` | Manual enlist CLI. |
 | `server.py` | HTTP server, auth, shared store logic, draft generation. |
 | `deal_room.html` | Public register and offer form, served at `GET /`. |
-| `assets/masthead-terrace.webp` | Lightened London mews terrace used as the masthead background (Pexels: AXP Photography). Decorative only. |
+| `assets/london-mews-terraced-houses.webp` | Lightened London mews terrace used as the masthead background and share image (Pexels: AXP Photography). Decorative on the page. |
 | `login.html` | Owner sign-in page. |
 | `admin.html` | Owner desk: full records, offers inbox, add form. |
+| `guide.html` | Owner guide at `/admin/guide` (signed-in only, `noindex`). |
 | `content/posts/<id>.json` | Generated drafts for one property. |
 | `.admin-auth.json` | Salted password hash (created on first run, `600`). |
 | `.session-secret` | Session signing key (created on first run, `600`). |
@@ -276,6 +277,9 @@ you are ready. There are no images or video.
 | `POST` | `/login` | Public | Checks the password, sets the session cookie, redirects to `/admin`. |
 | `POST` | `/logout` | Public | Clears the session cookie and redirects to `/login`. |
 | `GET` | `/admin` | Owner | Owner desk page. Redirects to `/login` without a session. |
+| `GET` | `/admin/guide` | Owner | Owner guide page (`noindex`). Redirects to `/login` without a session. |
+| `GET` | `/robots.txt` | Public | Allows `/`, disallows owner/API paths, points to the sitemap. |
+| `GET` | `/sitemap.xml` | Public | Single-URL sitemap for the public register. |
 | `GET` | `/api/admin/properties` | Owner | Full property records, including address and notes. |
 | `POST` | `/api/properties` | Owner | Adds a property, assigns `p<n>`, regenerates drafts. Returns `201`. |
 | `POST` | `/api/properties/<id>/status` | Owner | Updates status and regenerates drafts. |

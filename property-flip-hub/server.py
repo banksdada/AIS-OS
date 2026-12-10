@@ -42,6 +42,7 @@ POSTS_DIR = DATA_DIR / "content" / "posts"
 DEAL_ROOM_PATH = BASE_DIR / "deal_room.html"
 ADMIN_PAGE_PATH = BASE_DIR / "admin.html"
 LOGIN_PAGE_PATH = BASE_DIR / "login.html"
+GUIDE_PAGE_PATH = BASE_DIR / "guide.html"
 ASSETS_DIR = BASE_DIR / "assets"
 ADMIN_AUTH_PATH = DATA_DIR / ".admin-auth.json"
 SESSION_SECRET_PATH = DATA_DIR / ".session-secret"
@@ -1047,6 +1048,45 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
                 self._redirect("/login")
                 return
             self._send_html_file(ADMIN_PAGE_PATH, "admin.html")
+            return
+
+        if path == "/admin/guide":
+            if not self._is_owner():
+                self._redirect("/login")
+                return
+            self._send_html_file(GUIDE_PAGE_PATH, "guide.html")
+            return
+
+        if path == "/robots.txt":
+            self._send(
+                200,
+                (
+                    "User-agent: *\n"
+                    "Allow: /\n"
+                    "Disallow: /admin\n"
+                    "Disallow: /login\n"
+                    "Disallow: /api/\n"
+                    "Sitemap: https://www.offers.webawesome.co.uk/sitemap.xml\n"
+                ).encode("utf-8"),
+                "text/plain; charset=utf-8",
+            )
+            return
+
+        if path == "/sitemap.xml":
+            self._send(
+                200,
+                (
+                    '<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                    "  <url>\n"
+                    "    <loc>https://www.offers.webawesome.co.uk/</loc>\n"
+                    "    <changefreq>weekly</changefreq>\n"
+                    "    <priority>1.0</priority>\n"
+                    "  </url>\n"
+                    "</urlset>\n"
+                ).encode("utf-8"),
+                "application/xml; charset=utf-8",
+            )
             return
 
         if path == "/api/properties":

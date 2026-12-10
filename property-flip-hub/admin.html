@@ -518,7 +518,7 @@
   @media (max-width: 460px) {
     .brand-name { font-size: 1.35rem; }
     .header-actions { gap: 12px; }
-    .header-actions a { display: none; }
+    .header-actions a:not(.guide-link) { display: none; }
   }
 </style>
 </head>
@@ -535,6 +535,7 @@
       </span>
     </a>
     <div class="header-actions">
+      <a class="guide-link" href="/admin/guide">Guide</a>
       <a href="/">Public register</a>
       <form method="post" action="/logout">
         <button type="submit">Sign out</button>
