@@ -28,7 +28,7 @@ from html import escape
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("SOURCED_DATA_DIR") or BASE_DIR).expanduser()
@@ -38,6 +38,7 @@ POSTS_DIR = DATA_DIR / "content" / "posts"
 DEAL_ROOM_PATH = BASE_DIR / "deal_room.html"
 ADMIN_PAGE_PATH = BASE_DIR / "admin.html"
 LOGIN_PAGE_PATH = BASE_DIR / "login.html"
+ASSETS_DIR = BASE_DIR / "assets"
 ADMIN_AUTH_PATH = DATA_DIR / ".admin-auth.json"
 SESSION_SECRET_PATH = DATA_DIR / ".session-secret"
 
@@ -696,6 +697,40 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             return
         self._send(200, body, "text/html; charset=utf-8")
 
+    def _send_asset(self, name: str) -> None:
+        """Serve a raster image from assets/; never paths outside it."""
+        content_types = {
+            ".webp": "image/webp",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".png": "image/png",
+            ".gif": "image/gif",
+            ".avif": "image/avif",
+        }
+        filename = unquote(name)
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", filename) or ".." in filename:
+            self._send_json(404, {"error": "Not found."})
+            return
+        content_type = content_types.get(Path(filename).suffix.lower())
+        if not content_type:
+            self._send_json(404, {"error": "Not found."})
+            return
+        path = (ASSETS_DIR / filename).resolve()
+        if not path.is_relative_to(ASSETS_DIR.resolve()):
+            self._send_json(404, {"error": "Not found."})
+            return
+        try:
+            body = path.read_bytes()
+        except OSError:
+            self._send_json(404, {"error": "Not found."})
+            return
+        self._send(
+            200,
+            body,
+            content_type,
+            [("Cache-Control", "public, max-age=86400")],
+        )
+
     def _render_login(self, error: str = "", status: int = 200) -> None:
         try:
             template = LOGIN_PAGE_PATH.read_text(encoding="utf-8")
@@ -913,6 +948,10 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
 
         if path in ("/api/health", "/health"):
             self._send_json(200, {"status": "ok"})
+            return
+
+        if path.startswith("/assets/"):
+            self._send_asset(path[len("/assets/"):])
             return
 
         self._send_json(404, {"error": "Not found."})
