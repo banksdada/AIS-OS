@@ -192,6 +192,19 @@
     </ul>
   </section>
 
+  <section aria-labelledby="publishing">
+    <h2 id="publishing">Publishing a guide</h2>
+    <ol>
+      <li>Copy an existing file in <code>blog/</code> to <code>blog/&lt;your-slug&gt;.html</code> and swap in the new title, meta description, headings and copy (keep the header, footer, stylesheet link and Article structured data).</li>
+      <li>In <code>server.py</code>, add one entry to <code>BLOG_POSTS</code> with the slug, its category, title, a one-line excerpt and the date. To invent a new category, add it to <code>BLOG_CATEGORIES</code> first — its page at <code>/blog/category/&lt;slug&gt;</code> is created automatically.</li>
+      <li>The guides index, category pages and sitemap are generated from that list, so there is nothing else to update. Link the new article from one or two related posts.</li>
+      <li>Redeploy (Coolify → sourced → Redeploy) and check <code>/blog</code> and the new article URL.</li>
+    </ol>
+    <div class="note">
+      <p>Current categories: Selling, Property Care, Value and Buying. Keep categories few and stable — readers and search engines both cope better with a small, clear set.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="backups">
     <h2 id="backups">Backups</h2>
     <p>Everything lives on the Coolify volume mounted at <code>/data</code>: <code>properties.json</code>, <code>offers.json</code>, generated drafts, and the session secret. Back up that volume (Coolify backup or a host snapshot) and test a restore — it contains private addresses and investor details, so treat copies as sensitive.</p>

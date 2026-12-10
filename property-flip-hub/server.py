@@ -43,20 +43,91 @@ DEAL_ROOM_PATH = BASE_DIR / "deal_room.html"
 ADMIN_PAGE_PATH = BASE_DIR / "admin.html"
 LOGIN_PAGE_PATH = BASE_DIR / "login.html"
 GUIDE_PAGE_PATH = BASE_DIR / "guide.html"
-BLOG_INDEX_PATH = BASE_DIR / "blog.html"
 BLOG_DIR = BASE_DIR / "blog"
-BLOG_SLUGS = (
-    "selling-a-house-uk-process",
-    "uk-property-maintenance-checklist",
-    "prepare-home-for-sale-uk",
-    "what-affects-house-value-uk",
-    "how-much-does-it-cost-to-sell-a-house-uk",
-    "epc-ratings-explained-uk",
-    "damp-in-uk-homes-causes-and-fixes",
-    "leasehold-vs-freehold-uk-explained",
-    "chain-free-property-sales-uk-explained",
-    "first-time-buyer-mistakes-uk",
+# Blog categories: slug -> display label. Add new categories here first.
+BLOG_CATEGORIES = {
+    "selling": "Selling",
+    "property-care": "Property Care",
+    "value": "Value",
+    "buying": "Buying",
+}
+
+# Blog post registry: to publish a future post, add its HTML file in blog/
+# and one entry here (slug must match the filename without .html). The
+# index, category pages and sitemap are generated from this list.
+BLOG_POSTS = (
+    {
+        "slug": "selling-a-house-uk-process",
+        "category": "selling",
+        "title": "Selling a house in the UK: how the process works, step by step",
+        "excerpt": "From the first valuation to completion day: offers, solicitors, searches, exchange and the chain — what actually happens, and how long each stage tends to take.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "uk-property-maintenance-checklist",
+        "category": "property-care",
+        "title": "Property care: the annual maintenance jobs UK homeowners forget",
+        "excerpt": "Boiler servicing, gutters, damp, alarms and draughts — a seasonal checklist that protects your home and your value, in about an hour of planning per season.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "prepare-home-for-sale-uk",
+        "category": "selling",
+        "title": "How to prepare your home for sale",
+        "excerpt": "Presentation, paperwork and pricing: the practical steps that help a property sell for what it is worth, from kerb appeal to the documents solicitors will ask for.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "what-affects-house-value-uk",
+        "category": "value",
+        "title": "What affects your house value in the UK?",
+        "excerpt": "Location, condition, energy rating, lease length and paperwork: the factors buyers and surveyors actually weigh up, and which ones you can influence.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "how-much-does-it-cost-to-sell-a-house-uk",
+        "category": "selling",
+        "title": "How much does it cost to sell a house in the UK?",
+        "excerpt": "Agent fees, solicitor costs, EPC and removals: what selling actually costs, which charges are negotiable, and the ones people forget to budget for.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "epc-ratings-explained-uk",
+        "category": "value",
+        "title": "EPC ratings explained: what your energy rating means",
+        "excerpt": "The A–G scale demystified: how the score is calculated, minimum rental standards, and why buyers and lenders increasingly care about the letter.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "damp-in-uk-homes-causes-and-fixes",
+        "category": "property-care",
+        "title": "Damp in UK homes: causes, costs and fixes",
+        "excerpt": "Condensation, penetrating damp and rising damp are three different problems. How to tell them apart — and avoid paying for the wrong treatment.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "leasehold-vs-freehold-uk-explained",
+        "category": "selling",
+        "title": "Leasehold vs freehold explained",
+        "excerpt": "What you actually own in each case, ground rent and service charges, extending a lease, and why the remaining term can make or break a flat's value.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "chain-free-property-sales-uk-explained",
+        "category": "selling",
+        "title": "Chain-free property sales in the UK, explained",
+        "excerpt": "What a property chain is, why sales fall through, and the real trade-off between a higher open-market price and a faster, firmer chain-free completion.",
+        "date": "10 December 2026",
+    },
+    {
+        "slug": "first-time-buyer-mistakes-uk",
+        "category": "buying",
+        "title": "First-time buyer mistakes to avoid in the UK",
+        "excerpt": "Under-budgeting for fees, skipping surveys, ignoring lease length and running costs: the predictable traps, and how to buy with your eyes open.",
+        "date": "10 December 2026",
+    },
 )
+BLOG_SLUGS = tuple(post["slug"] for post in BLOG_POSTS)
 ASSETS_DIR = BASE_DIR / "assets"
 ADMIN_AUTH_PATH = DATA_DIR / ".admin-auth.json"
 SESSION_SECRET_PATH = DATA_DIR / ".session-secret"
@@ -782,6 +853,153 @@ def notify_new_offer(record: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Blog listing pages (index + categories, generated from BLOG_POSTS)
+# ---------------------------------------------------------------------------
+
+_BLOG_CATEGORY_DESCRIPTIONS = {
+    "selling": "How selling a UK home works — the process, pricing, costs and paperwork, from first valuation to completion day.",
+    "property-care": "Seasonal maintenance and common problems — damp, draughts, boilers and gutters — that protect your home and its value.",
+    "value": "What a UK property is worth and why: location, condition, energy ratings, leases and local market conditions.",
+    "buying": "Buying your first UK home with your eyes open: budgets, surveys, paperwork and the mistakes to avoid.",
+}
+
+_BLOG_HEADER = """<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Sourced home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="4" fill="#16305a"/><path d="M13 32V20a7 7 0 0 1 14 0v12" fill="none" stroke="#f4f3ef" stroke-width="2.4"/><path d="M13 21h14" stroke="#f4f3ef" stroke-width="1.5" opacity="0.75"/><path d="M10 32h20" stroke="#f4f3ef" stroke-width="2.4"/><circle cx="23.5" cy="26.5" r="1.4" fill="#f4f3ef"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">Sourced</span>
+        <span class="brand-sub">Private property acquisitions</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="/">The register</a>
+      <a href="/blog" aria-current="page">Guides</a>
+      <a href="/#process">How it works</a>
+    </nav>
+    <a class="button button-small" href="/#offer">Make an offer</a>
+  </div>
+</header>"""
+
+_BLOG_FOOTER = """<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>Sourced · private property acquisitions</span>
+    <nav aria-label="Footer">
+      <a href="/">The register</a>
+      <a href="/blog">Guides</a>
+      <a href="/#offer">Make an offer</a>
+    </nav>
+  </div>
+</footer>"""
+
+
+def _blog_listing_html(category_slug=None) -> str:
+    """Render the guides index (all) or one category page from BLOG_POSTS."""
+    base = "https://www.offers.webawesome.co.uk"
+    if category_slug:
+        label = BLOG_CATEGORIES[category_slug]
+        posts = [p for p in BLOG_POSTS if p["category"] == category_slug]
+        page_title = f"{label} guides | Sourced"
+        description = _BLOG_CATEGORY_DESCRIPTIONS.get(
+            category_slug, "Sourced guides on UK property."
+        )
+        canonical = f"{base}/blog/category/{category_slug}"
+        heading = label
+        standfirst = description
+        eyebrow = '<a href="/blog">Guides</a>'
+    else:
+        posts = list(BLOG_POSTS)
+        page_title = "Guides | Sourced — Property care and selling in the UK"
+        description = (
+            "Practical guides on selling a house in the UK, essential "
+            "property maintenance, preparing a home for sale, and what "
+            "affects your property's value."
+        )
+        canonical = f"{base}/blog"
+        heading = "Property care and selling in the UK"
+        standfirst = (
+            "Straightforward guides on looking after a home, preparing "
+            "it for sale, and understanding how value and the sales "
+            "process work in the UK."
+        )
+        eyebrow = "Guides"
+
+    def cat_link(slug, label_text, active):
+        current = ' aria-current="page"' if active else ""
+        return f'<a href="/blog/category/{slug}"{current}>{escape(label_text)}</a>'
+
+    all_current = ' aria-current="page"' if not category_slug else ""
+    nav_items = [f'<a href="/blog"{all_current}>All guides</a>']
+    nav_items += [
+        cat_link(slug, label_text, slug == category_slug)
+        for slug, label_text in BLOG_CATEGORIES.items()
+    ]
+    cat_nav = (
+        '<nav class="cat-nav" aria-label="Guide categories">'
+        + "".join(nav_items)
+        + "</nav>"
+    )
+
+    cards = []
+    for post in posts:
+        cat_label = BLOG_CATEGORIES[post["category"]]
+        cards.append(
+            '<article class="post-card">'
+            f'<p class="post-meta"><a href="/blog/category/{post["category"]}">{escape(cat_label)}</a>'
+            f' · {escape(post["date"])}</p>'
+            f'<h2><a href="/blog/{escape(post["slug"], quote=True)}">{escape(post["title"])}</a></h2>'
+            f'<p>{escape(post["excerpt"])}</p>'
+            f'<a href="/blog/{escape(post["slug"], quote=True)}">Read the guide</a>'
+            "</article>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(page_title)}</title>
+<meta name="description" content="{escape(description, quote=True)}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16305a">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sourced">
+<meta property="og:title" content="{escape(page_title, quote=True)}">
+<meta property="og:description" content="{escape(description, quote=True)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{base}/assets/london-mews-terraced-houses.webp">
+<meta property="og:image:alt" content="Whitewashed terraced houses on a London mews street">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(page_title, quote=True)}">
+<meta name="twitter:description" content="{escape(description, quote=True)}">
+<meta name="twitter:image" content="{base}/assets/london-mews-terraced-houses.webp">
+<meta name="twitter:image:alt" content="Whitewashed terraced houses on a London mews street">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%2316305a'/%3E%3Cpath d='M13 32V20a7 7 0 0 1 14 0v12' fill='none' stroke='%23f4f3ef' stroke-width='3'/%3E%3Cpath d='M9 32h22' stroke='%23f4f3ef' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#guides">Skip to the guides</a>
+{_BLOG_HEADER}
+<main id="guides">
+  <div class="shell index-hero">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{escape(heading)}</h1>
+    <p class="standfirst">{escape(standfirst)}</p>
+    {cat_nav}
+  </div>
+  <div class="shell post-list">
+    {''.join(cards)}
+  </div>
+</main>
+{_BLOG_FOOTER}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
 # HTTP server
 # ---------------------------------------------------------------------------
 
@@ -1073,7 +1291,20 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/blog":
-            self._send_html_file(BLOG_INDEX_PATH, "blog.html")
+            self._send(
+                200,
+                _blog_listing_html().encode("utf-8"),
+                "text/html; charset=utf-8",
+            )
+            return
+
+        category_match = re.fullmatch(r"/blog/category/([a-z0-9-]+)", path)
+        if category_match and category_match.group(1) in BLOG_CATEGORIES:
+            self._send(
+                200,
+                _blog_listing_html(category_match.group(1)).encode("utf-8"),
+                "text/html; charset=utf-8",
+            )
             return
 
         blog_match = re.fullmatch(r"/blog/([a-z0-9-]+)", path)
@@ -1099,9 +1330,11 @@ class PropertyFlipHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/sitemap.xml":
-            sitemap_paths = ["/", "/blog"] + [
-                f"/blog/{slug}" for slug in BLOG_SLUGS
-            ]
+            sitemap_paths = (
+                ["/", "/blog"]
+                + [f"/blog/category/{slug}" for slug in BLOG_CATEGORIES]
+                + [f"/blog/{slug}" for slug in BLOG_SLUGS]
+            )
             entries = "".join(
                 "  <url>\n"
                 f"    <loc>https://www.offers.webawesome.co.uk{item}</loc>\n"
