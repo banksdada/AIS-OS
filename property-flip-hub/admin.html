@@ -104,17 +104,39 @@
   }
 
   .brand {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
+  }
+
+  .brand-mark {
+    flex: none;
+    display: block;
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .brand-name {
     font-family: var(--display);
     font-size: 1.6rem;
+    font-style: italic;
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.05;
+    color: var(--ink);
   }
 
   .brand-sub {
@@ -506,8 +528,11 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="/" aria-label="Sourced public register">
-      <span class="brand-name">Sourced</span>
-      <span class="brand-sub">Owner desk</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="4" fill="#16305a"/><path d="M13 32V20a7 7 0 0 1 14 0v12" fill="none" stroke="#f4f3ef" stroke-width="2.4"/><path d="M13 21h14" stroke="#f4f3ef" stroke-width="1.5" opacity="0.75"/><path d="M10 32h20" stroke="#f4f3ef" stroke-width="2.4"/><circle cx="23.5" cy="26.5" r="1.4" fill="#f4f3ef"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">Sourced</span>
+        <span class="brand-sub">Owner desk</span>
+      </span>
     </a>
     <div class="header-actions">
       <a href="/">Public register</a>

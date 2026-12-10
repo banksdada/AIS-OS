@@ -60,18 +60,41 @@
   }
 
   .brand {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: block;
+    width: 54px;
+    height: 54px;
+  }
+
+  .brand-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 4px;
     text-align: center;
-    text-decoration: none;
   }
 
   .brand-name {
     font-family: var(--display);
     font-size: 1.9rem;
+    font-style: italic;
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.1;
+    color: var(--ink);
   }
 
   .brand-sub {
@@ -197,8 +220,11 @@
 <body>
 <main class="page">
   <a class="brand" href="/" aria-label="Sourced home">
-    <span class="brand-name">Sourced</span>
-    <span class="brand-sub">Private property acquisitions</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="4" fill="#16305a"/><path d="M13 32V20a7 7 0 0 1 14 0v12" fill="none" stroke="#f4f3ef" stroke-width="2.4"/><path d="M13 21h14" stroke="#f4f3ef" stroke-width="1.5" opacity="0.75"/><path d="M10 32h20" stroke="#f4f3ef" stroke-width="2.4"/><circle cx="23.5" cy="26.5" r="1.4" fill="#f4f3ef"/></svg></span>
+    <span class="brand-text">
+      <span class="brand-name">Sourced</span>
+      <span class="brand-sub">Private property acquisitions</span>
+    </span>
   </a>
 
   <section class="card" aria-labelledby="login-title">
