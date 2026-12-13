@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from starlette.middleware.base import BaseHTTPMiddleware
 
 # Production (ENVIRONMENT=production) hides API docs/debug surfaces and
 # refuses to boot with a wildcard CORS default (global_test.md #2).
@@ -18,6 +20,71 @@ app = FastAPI(
     redoc_url=None if IS_PRODUCTION else "/redoc",
     openapi_url=None if IS_PRODUCTION else "/openapi.json",
 )
+
+
+# --- Global-test MED pack: security headers, maintenance modes, Sentry ---
+# Maintenance (item 8): MAINTENANCE_MODE=down|readonly env toggle; requests
+# with header X-Admin-Token matching ADMIN_TOKEN always pass (admins in).
+MAINTENANCE_MODE = os.getenv("MAINTENANCE_MODE", "off").lower()
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if IS_PRODUCTION:
+            response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        return response
+
+
+class MaintenanceMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        if MAINTENANCE_MODE == "off" or request.url.path in ("/health", "/"):
+            return await call_next(request)
+        if ADMIN_TOKEN and request.headers.get("x-admin-token") == ADMIN_TOKEN:
+            return await call_next(request)
+        if MAINTENANCE_MODE == "down":
+            return JSONResponse(
+                {"error": "maintenance", "detail": "We're briefly closed for maintenance. Please check back shortly."},
+                status_code=503,
+            )
+        if MAINTENANCE_MODE == "readonly" and request.method not in ("GET", "HEAD", "OPTIONS"):
+            return JSONResponse(
+                {"error": "maintenance", "detail": "The site is read-only during maintenance."},
+                status_code=503,
+            )
+        return await call_next(request)
+
+
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(MaintenanceMiddleware)
+
+
+@app.exception_handler(404)
+async def not_found_handler(request: Request, exc: HTTPException):
+    return JSONResponse({"error": "not_found", "detail": "That page or endpoint doesn't exist."}, status_code=404)
+
+
+@app.exception_handler(500)
+async def server_error_handler(request: Request, exc: Exception):
+    # Log full detail server-side; visitors never see a stack trace (item 2/5).
+    import traceback
+
+    traceback.print_exc()
+    return JSONResponse({"error": "server_error", "detail": "Something went wrong on our side."}, status_code=500)
+
+
+# Sentry (item 5): only when SENTRY_DSN is set; no-op otherwise.
+if os.getenv("SENTRY_DSN"):
+    try:
+        import sentry_sdk
+
+        sentry_sdk.init(dsn=os.getenv("SENTRY_DSN"), environment="production" if IS_PRODUCTION else "development")
+    except ImportError:
+        pass
 
 DATA_PATH = Path(os.getenv("VOICE_RECEPTIONIST_DATA", Path(__file__).resolve().parent / "data" / "voice-receptionist.json"))
 DEFAULT_OPENING_HOURS = {
@@ -192,6 +259,11 @@ def _score_faq(question: str, faq: dict) -> int:
     question_tokens = _tokenize(question)
     faq_tokens = _tokenize(faq.get("question", "")) | set(faq.get("keywords", []))
     return len(question_tokens & faq_tokens)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 @app.get("/")
