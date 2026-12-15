@@ -145,6 +145,8 @@ Clearance: DBS only.
 
 | 83 | Email | DGH Recruitment (scooper@dghrecruitment.co.uk) | Business Analyst | Contract · Cardiff/Birmingham hybrid · 12 months · Inside IR35 £600/day | tailored CV dgh-ba-contract.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP, 2 attachments · Cover states Birmingham hybrid works, Cardiff pattern to discuss |
 
+| 84 | Email | Fruition Group (Jordan Lynch) | Business Analyst (CRM) + Business Analyst (Model Office & Business Readiness) - one application covering both Leeds roles | Permanent · Leeds · up to £60,000 (at floor cap; sent per user instruction despite floor) | tailored CV fruition-ba-leeds.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to jordan.lynch@fruitiongroup.com, 2 attachments |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
