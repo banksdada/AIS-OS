@@ -141,6 +141,8 @@ Clearance: DBS only.
 
 | 81 | Email | Nigel Wright Recruitment (14 consultants, UK-wide) | Business Analyst (Change) - same application as #79 | Contract · Newcastle 4d/week onsite · Jan 2027 6mo · Outside IR35 (£500/day stated) | tailored CV newcastle-ba-change.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to published nigelwright.com emails: angela.thompson@, angeleen.fluskey@, ben.debnam@, chris.dresser@, chris.ingman@, claire.holliday@, daniel.cooper@, lisa.bird@, lisa.taylor@, luke.collard@, megan.tyrrell@, mhairi.allan@, mick.kumar@, paul.newton@nigelwright.com (Newcastle/Manchester/Leeds/London/Teesside; IT, Technology, Change, Engineering & Manufacturing practices) |
 
+| 82 | Email | Nigel Wright Recruitment (remaining consultants, UK-wide + intl exec) | Business Analyst (Change) - same application as #79/#81 | Contract · Newcastle 4d/week onsite · Jan 2027 6mo · Outside IR35 (£500/day stated) | tailored CV newcastle-ba-change.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to remaining 50 published emails on nigelwright.com/uk/our-people (65 total incl. Richard #79 + 14 in #81) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
