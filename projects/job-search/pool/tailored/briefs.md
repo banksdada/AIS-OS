@@ -51,3 +51,5 @@
 - newcastle-ba-change | Business Analyst (Change) |  | matched: acceptance criteria, agile, digital transformation, discovery, process mapping, requirements, stakeholder, uat, user stories, workshop
 - dgh-ba-contract | Business Analyst (Cardiff/Birmingham) |  | matched: agile, process mapping, requirements, stakeholder, uat, user stories, workshop
 - fruition-ba-leeds | Business Analyst (CRM / Model Office) |  | matched: agile, api, banking, crm, process mapping, regulated, requirements, stakeholder, uat, user stories, workshop
+- Senior-Business-Analyst | Senior Business Analyst |  | matched: agile, data migration, digital transformation, discovery, healthcare, integration, power automate, prd, requirements, stakeholder, workshop
+- agntx-senior-ba-po | Senior Business Analyst / Product Owner |  | matched: agile, backlog, discovery, product owner, public sector, requirements, stakeholder, user stories

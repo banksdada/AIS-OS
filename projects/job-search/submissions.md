@@ -149,6 +149,8 @@ Clearance: DBS only.
 
 | 85 | Royal Mail Careers | Royal Mail Group | Senior Business Analyst (348045) | Permanent · London Farringdon hybrid 3 days · Competitive salary + car allowance/bonus (not stated) | tailored CV 348045.pdf (prepared 15/12/2026) | yes (file) | Royal Mail job 348045 · Applied 15/12/2026 · Application ID 6144562 (user completed final address/licence fields + submit) |
 
+| 86 | Email | AGNTX (Asher Grindle) | Senior Business Analyst / Product Owner (Central Government) | Contract · Remote-first · 6 months · Inside IR35 £500/day (below £550 inside floor - sent per explicit user instruction) | tailored CV agntx-senior-ba-po.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP from ro.bot@bankoledada.co.uk to asher@agntx.co.uk, 2 attachments (default From domain rejected by recipient server, resent with ro.bot@ From) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
