@@ -139,6 +139,8 @@ Clearance: DBS only.
 
 | 80 | Email | Marble Grange (Hassan Qaumi) | Business Analyst (Contract) | Contract · Remote, travel Dartford · Jan-Mar 2027 · Outside IR35 £450-£500/day (£475/day stated) | tailored CV hassan-ba-contract.pdf | yes (attached PDF + email body) | Email to hassan.qaumi@marblegrange.com · Sent 15/12/2026 via SMTP, 2 attachments |
 
+| 81 | Email | Nigel Wright Recruitment (14 consultants, UK-wide) | Business Analyst (Change) - same application as #79 | Contract · Newcastle 4d/week onsite · Jan 2027 6mo · Outside IR35 (£500/day stated) | tailored CV newcastle-ba-change.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to published nigelwright.com emails: angela.thompson@, angeleen.fluskey@, ben.debnam@, chris.dresser@, chris.ingman@, claire.holliday@, daniel.cooper@, lisa.bird@, lisa.taylor@, luke.collard@, megan.tyrrell@, mhairi.allan@, mick.kumar@, paul.newton@nigelwright.com (Newcastle/Manchester/Leeds/London/Teesside; IT, Technology, Change, Engineering & Manufacturing practices) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
