@@ -143,6 +143,8 @@ Clearance: DBS only.
 
 | 82 | Email | Nigel Wright Recruitment (remaining consultants, UK-wide + intl exec) | Business Analyst (Change) - same application as #79/#81 | Contract · Newcastle 4d/week onsite · Jan 2027 6mo · Outside IR35 (£500/day stated) | tailored CV newcastle-ba-change.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to remaining 50 published emails on nigelwright.com/uk/our-people (65 total incl. Richard #79 + 14 in #81) |
 
+| 83 | Email | DGH Recruitment (scooper@dghrecruitment.co.uk) | Business Analyst | Contract · Cardiff/Birmingham hybrid · 12 months · Inside IR35 £600/day | tailored CV dgh-ba-contract.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP, 2 attachments · Cover states Birmingham hybrid works, Cardiff pattern to discuss |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
