@@ -115,6 +115,20 @@ Clearance: DBS only.
 
 | 68 | LinkedIn | E-Frontiers | Business Analyst | Permanent · London hybrid · circa £60k-£70k | tailored CV 4495294099.pdf | no | LinkedIn 4495294099 · Applied 15/12/2026 · Easy Apply confirmed 'Application submitted' · LEA experience desirable not essential per JD |
 
+| 69 | Reed | VIQU IT Recruitment | Data Programme Manager | Permanent · London/Horsham hybrid · £90k-£95k | tailored CV | yes (file) | Reed 57531433 · Applied 15/12/2026 · expiry was 16/12/2026 |
+
+| 70 | Reed | Pontoon | Programme Manager - Technology Transformation | Contract · Reading 1 day/week · £600-£650/day | tailored CV | yes (file) | Reed 57662475 · Applied 15/12/2026 |
+
+| 71 | Reed | Nigel Wright Group | Commercial Programme Manager | Contract · Newcastle 2 days onsite · £100k | tailored CV | yes (file) | Reed 57562939 · Applied 15/12/2026 |
+
+| 72 | Reed | Mason Frank | Programme Manager - Salesforce | Contract · UK hybrid/remote · Outside IR35 £800-£1,000/day | tailored CV | yes (file) | Reed 57587524 · Applied 15/12/2026 |
+
+| 73 | Reed | Sanderson | Programme Manager - Retail - Technology | Contract · Hampshire/London hybrid · Inside IR35 £750/day | tailored CV | yes (file) | Reed 57642523 · Applied 15/12/2026 |
+
+| 74 | Reed | Hoptroff | Programme Manager | Permanent · London hybrid · £95k | tailored CV | yes (file) | Reed 57683859 · Applied 15/12/2026 |
+
+| 75 | LinkedIn | McGregor Boyall | Delivery Lead - Marketing Technology | Permanent · Manchester hybrid 3 days · £110k-£130k | tailored CV 4495409104.pdf | no | LinkedIn 4495409104 · Applied 15/12/2026 · Easy Apply confirmed 'Application submitted' · EEO self-ID left at profile-saved defaults; right-to-work Yes |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per

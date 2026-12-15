@@ -36,3 +36,10 @@
 - 57664103 | AI Operations & Delivery Lead | Harnham - Data & Analytics Recruitment | matched: agile, ai, digital transformation, stakeholder
 - 57675869 | Programme Delivery Lead | Oliver James | matched: agile, digital transformation, insurance, integration, requirements, stakeholder
 - 4495294099 | Business Analyst |  | matched: agile, discovery, power automate, process mapping, requirements, roadmap, stakeholder, uat, use cases, user stories, workshop
+- 57531433 | Data Programme Manager | VIQU IT Recruitment | matched: agile, banking, digital transformation, insurance, regulated, requirements, stakeholder
+- 57562939 | Commercial Programme Manager | Nigel Wright Group | matched: agile, banking, digital transformation, requirements, stakeholder
+- 57587524 | Programme Manager - Salesforce | Mason Frank | matched: agile, digital transformation, integration, roadmap, salesforce, stakeholder
+- 57642523 | Programme Manager - Retail - Technology | Sanderson | matched: agile, digital transformation, stakeholder
+- 57662475 | Programme Manager - Technology Transformation | Pontoon | matched: agile, digital transformation, stakeholder
+- 57683859 | Programme Manager | Hoptroff | matched: agile, banking, stakeholder
+- 4495409104 | Delivery Lead - Marketing Technology |  | matched: agile, banking, roadmap, stakeholder, visio
