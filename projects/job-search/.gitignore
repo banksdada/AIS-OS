@@ -1,0 +1,9 @@
+# Personal data — this repo is PUBLIC. Never commit CVs or tailored application packs.
+master/master_cv.json
+pool/tailored/*.json
+pool/tailored/pdf/
+pool/tailored/letters/
+pool/tailored/answers/
+resumes/
+# Raw scraped job ads (reproducible via Reed/LinkedIn fetch; keeps repo lean)
+raw/

@@ -1,0 +1,38 @@
+- 57523621 | AI Transformation Lead / AI Enablement | Michael Page Technology | matched: ai, api, backlog, business case, digital transformation, discovery, finance, m365, product owner, requirements, roadmap, stakeholder, uat, use cases, workshop
+- 57532319 | Group CRM Product Owner | Michael Page Technology | matched: ai, automation, backlog, crm, dynamics 365, integration, product owner, requirements, roadmap, stakeholder, workshop
+- 57553694 | IT Portfolio Manager | Michael Page Technology | matched: digital transformation, dynamics 365, finance, integration, regulated, requirements, roadmap, stakeholder
+- 57554919 | Delivery Lead | SR2 | matched: agile, digital transformation, discovery, product owner, public sector, requirements, roadmap, stakeholder
+- 57565675 | ERP Implementation consultant | Ambis Resourcing | matched: ai, finance, power automate, process mapping, requirements, workshop
+- 57586301 | Delivery Lead | Searchability | matched: agile, backlog, product owner, stakeholder
+- 57591210 | Implementation Consultant | Ambis Resourcing | matched: ai, process mapping, requirements
+- 57665058 | Payroll Implementation Consultant | Akkodis | matched: api, digital transformation, discovery, roadmap, stakeholder
+- 57666009 | Business Project manager | Michael Page | matched: automation, finance, stakeholder
+- 57666464 | Project Manager: Quantum Readiness Programme | LMA Recruitment | matched: banking, digital transformation, discovery, roadmap, sql, stakeholder, workshop
+- 57669007 | Senior Product Manager (AI & UX) | VIA MATCH LIMITED | matched: ai, power automate, regulated, stakeholder
+- 57675952 | Product Manager | Fully Remote (UK) | £70k + pension, healthcare & more | interAct Consulting Limited | matched: ai, backlog, business case, healthcare, mvp, roadmap, visio
+- 57678699 | Product Manager | Adria Solutions | matched: api, banking, ecommerce, product owner, requirements, roadmap, stakeholder
+- 57683277 | Solutions Consultant | Robert Walters | matched: ai, api, automation, banking, business case, digital transformation, discovery, power automate, process mapping, regulated, requirements, stakeholder, workshop
+- 4495192142 | Business System Analyst |  | matched: acceptance criteria, ai, api, confluence, crm, digital transformation, integration, jira, power automate, prd, process mapping, requirements, stakeholder, uat, user stories, workshop
+- 4500154201 | Senior Business Analyst |  | matched: acceptance criteria, agile, digital transformation, discovery, integration, power automate, process mapping, requirements, roadmap, stakeholder, user stories, workshop
+- 4501762860 | Business Analyst Systems and Process Improvement |  | matched: acceptance criteria, agile, ai, api, automation, confluence, crm, digital transformation, discovery, gap analysis, integration, jira, miro, power automate, process mapping, requirements, salesforce, stakeholder, uat, user stories, visio, workshop
+- 4470906612 | Senior Product Manager |  | matched: ai, automation, backlog, discovery, integration, power automate, roadmap, stakeholder, user stories
+- 4492157524 | Senior Product Manager (Agentic) |  | matched: ai, api, backlog, crm, discovery, integration, power automate, product owner, roadmap, sql, stakeholder, user stories
+- 4499851180 | Senior Product Manager |  | matched: agile, backlog, digital transformation, discovery, public sector, roadmap, stakeholder
+- 57611123 | Business Central Functional Consultant | Morgan McKinley | matched: agile, data migration, discovery, dynamics 365, finance, power automate, prd, process mapping, requirements, uat, workshop
+- 57611962 | Senior/Lead Business Central Functional Consultants - £70,000 | Circle Recruitment | matched: discovery, dynamics 365, finance, requirements, stakeholder, workshop
+- 57626121 | Dynamics 365 Project Manager | Michael Page Technology | matched: agile, business case, crm, data migration, digital transformation, discovery, dynamics 365, integration, stakeholder, uat
+- 57632149 | Dynamics 365 CRM & Power Platform Lead Consultant | Candidate Source - TEAM | matched: agile, ai, crm, dynamics 365, power platform, requirements, stakeholder, user stories, workshop
+- 57669754 | Product Manager | Ballantyne Technology Limited | matched: agile, backlog, data migration, discovery, integration, power automate, product owner, requirements, roadmap, stakeholder
+- 57671328 | Senior Business Analyst | Hydrogen Group | matched: acceptance criteria, agile, banking, crm, digital transformation, discovery, process mapping, product owner, requirements, salesforce, stakeholder, user stories, workshop
+- 4495971860 | Senior Business Central Consultant |  | matched: data migration, discovery, dynamics 365, finance, requirements, stakeholder, uat, workshop
+- 4499156774 | D365 BC Functional Consultant |  | matched: data migration, discovery, dynamics 365, finance, integration, requirements, stakeholder, uat, workshop
+- 57540184 | ERP Project Manager (Sage) – Remote UK Wide | Arden Resourcing Limited | matched: agile, requirements, stakeholder, uat
+- 57659801 | ERP Project Manager | Ambis Resourcing | matched: agile, data migration, finance, requirements, stakeholder, uat
+- 4489782507 | Senior Product Manager - Data/Distribution |  | matched: agile, api, backlog, jira, roadmap, sql, stakeholder, visio
+- 4499972428 | Senior Product Manager |  | matched: ai, api, backlog, banking, discovery, mvp, prd, product owner, regulated, roadmap
+- 4484070637 | Senior Product Manager (SAMpeople) |  | matched: agile, backlog, discovery, jira, regulated, requirements, roadmap, stakeholder, user stories, visio
+- 4494864854 | Product Owner |  | matched: agile, api, azure, azure devops, backlog, banking, digital transformation, discovery, product owner, regulated, requirements, roadmap, sql, stakeholder
+- 4497050854 | Product Owner |  | matched: acceptance criteria, automation, backlog, banking, data mapping, discovery, integration, power automate, product owner, regulated, roadmap, stakeholder, user stories, workshop
+- 57664103 | AI Operations & Delivery Lead | Harnham - Data & Analytics Recruitment | matched: agile, ai, digital transformation, stakeholder
+- 57675869 | Programme Delivery Lead | Oliver James | matched: agile, digital transformation, insurance, integration, requirements, stakeholder
+- 4495294099 | Business Analyst |  | matched: agile, discovery, power automate, process mapping, requirements, roadmap, stakeholder, uat, use cases, user stories, workshop

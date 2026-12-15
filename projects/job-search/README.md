@@ -16,14 +16,6 @@ used without asking again. Anything not listed is unverified: do not claim it.
   prototypes), confirmed 2026-10-22. Can lead with this for Manny's role.
 - **Security clearance: DBS only. Cannot apply for DV clearance.** Rules out
   any DV-required role.
-- **LaSer (Oct 2016 – Mar 2017, via Capgemini): Stage 1 discovery validation
-  of contact-centre automation.** Evidence in `laser/` +
-  `interviews/simpro-2026-11-06/laser-story.md`: 116 use cases qualified
-  (RPA/IVR/OCR/new app), 23% zero-extra-FTE at 65–75% effort reduction, 42/43
-  workshops with zero playback comments, business case sized 89 RPA scripts.
-  NOT confirmed: "Centre of Excellence", "delivery/implementation" — those
-  claims removed from all variants 2026-11-02. Still open: Stage 1 vs "Stage
-  12" naming; whether Banks stayed on for POC/implementation.
 
 ## Known conflicts to fix before sending a CV
 
@@ -61,6 +53,25 @@ The Travel Corporation, hybrid, occasional international travel.
 ### 3. NCA Business Analyst — DROPPED
 £470.97/day to umbrella, IR35 in scope, DV clearance required, hybrid.
 - **Dropped 2026-10-22: DV clearance required, Banks holds DBS only.**
+
+## Panel review
+
+`panel_review.py` builds the 7-reviewer hiring-panel prompt (the same one as
+`projects/job-panel/`) for a job-search CV. It reuses `job-panel/prep.py` for
+CV/JD extraction and the panel template, so there is one copy of each.
+
+`--cv` takes either a CV file (docx/pdf/txt/md) or a variant name from
+`make_cv.py`'s `ROLES` (argus, 06, 07, 08, 09, 10, 11, las-sow, agile-ba,
+intelstack-sfba); variants resolve to the generated CV in
+`~/Desktop/job-campaign/cvs/`, falling back to `resumes/structured/`.
+Output goes to `panel-runs/<date>-<slug>.md`.
+
+```bash
+python3 projects/job-search/panel_review.py \
+  --jd-text "Product Owner, London, 4 days onsite. Jira, Confluence, Miro, Agile/Scrum..." \
+  --cv HMRC \
+  --title "Product Owner"
+```
 
 ## Files
 
