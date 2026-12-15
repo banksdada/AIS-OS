@@ -47,3 +47,5 @@
 - 57682529 | Finance & GBS Transformation Manager | 83zero Ltd | matched: agile, automation, digital transformation, finance, stakeholder, workshop
 - 4493006803 | Business Change Manager/Consultant |  | matched: agile, api, digital transformation, kanban, product owner, public sector, regulated, stakeholder
 - 4502645223 | IT Project Delivery Manager |  | matched: agile, requirements, stakeholder, workshop
+- hassan-ba-contract | Business Analyst (Contract) |  | matched: acceptance criteria, agile, discovery, process mapping, requirements, stakeholder, uat, user stories, visio, workshop
+- newcastle-ba-change | Business Analyst (Change) |  | matched: acceptance criteria, agile, digital transformation, discovery, process mapping, requirements, stakeholder, uat, user stories, workshop

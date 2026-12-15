@@ -135,6 +135,10 @@ Clearance: DBS only.
 
 | 78 | LinkedIn | ArrowXL by JP Home | IT Project Delivery Manager | Permanent · Wigan hybrid · salary not stated (expectation stated as 60000) | tailored CV 4502645223.pdf | no | LinkedIn 4502645223 · Applied 15/12/2026 · Easy Apply confirmed 'Application submitted' · Q: salary expectations 60000 |
 
+| 79 | Email | Nigel Wright Recruitment (Richard Caccioppoli) | Business Analyst (Change) | Contract · Newcastle 4 days/week onsite · Jan 2027, 6 months · Outside IR35 (rate not stated in post; £500/day stated in email) | tailored CV newcastle-ba-change.pdf | yes (attached PDF + email body) | Email to richard.caccioppoli@nigelwright.com (published on nigelwright.com/uk/richard-caccioppoli) · Sent 15/12/2026 via SMTP, 2 attachments |
+
+| 80 | Email | Marble Grange (Hassan Qaumi) | Business Analyst (Contract) | Contract · Remote, travel Dartford · Jan-Mar 2027 · Outside IR35 £450-£500/day (£475/day stated) | tailored CV hassan-ba-contract.pdf | yes (attached PDF + email body) | Email to hassan.qaumi@marblegrange.com · Sent 15/12/2026 via SMTP, 2 attachments |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
