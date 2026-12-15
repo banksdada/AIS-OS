@@ -147,6 +147,8 @@ Clearance: DBS only.
 
 | 84 | Email | Fruition Group (Jordan Lynch) | Business Analyst (CRM) + Business Analyst (Model Office & Business Readiness) - one application covering both Leeds roles | Permanent · Leeds · up to £60,000 (at floor cap; sent per user instruction despite floor) | tailored CV fruition-ba-leeds.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP to jordan.lynch@fruitiongroup.com, 2 attachments |
 
+| 85 | Royal Mail Careers | Royal Mail Group | Senior Business Analyst (348045) | Permanent · London Farringdon hybrid 3 days · Competitive salary + car allowance/bonus (not stated) | tailored CV 348045.pdf (prepared 15/12/2026) | yes (file) | Royal Mail job 348045 · Applied 15/12/2026 · Application ID 6144562 (user completed final address/licence fields + submit) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
