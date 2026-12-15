@@ -43,3 +43,7 @@
 - 57662475 | Programme Manager - Technology Transformation | Pontoon | matched: agile, digital transformation, stakeholder
 - 57683859 | Programme Manager | Hoptroff | matched: agile, banking, stakeholder
 - 4495409104 | Delivery Lead - Marketing Technology |  | matched: agile, banking, roadmap, stakeholder, visio
+- 57640308 | Transformation Project Manager | Purchasing Professionals Ltd | matched: agile, digital transformation, finance, stakeholder
+- 57682529 | Finance & GBS Transformation Manager | 83zero Ltd | matched: agile, automation, digital transformation, finance, stakeholder, workshop
+- 4493006803 | Business Change Manager/Consultant |  | matched: agile, api, digital transformation, kanban, product owner, public sector, regulated, stakeholder
+- 4502645223 | IT Project Delivery Manager |  | matched: agile, requirements, stakeholder, workshop

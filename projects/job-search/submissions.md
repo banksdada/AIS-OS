@@ -129,6 +129,12 @@ Clearance: DBS only.
 
 | 75 | LinkedIn | McGregor Boyall | Delivery Lead - Marketing Technology | Permanent · Manchester hybrid 3 days · £110k-£130k | tailored CV 4495409104.pdf | no | LinkedIn 4495409104 · Applied 15/12/2026 · Easy Apply confirmed 'Application submitted' · EEO self-ID left at profile-saved defaults; right-to-work Yes |
 
+| 76 | Reed | Purchasing Professionals Ltd | Transformation Project Manager | Temporary · London hybrid · £600-£700/day (£680/day in JD) | tailored CV | yes (file) | Reed 57640308 · Applied 15/12/2026 |
+
+| 77 | Reed | 83zero Ltd | Finance & GBS Transformation Manager | Permanent · UK mainly remote · £70k-£85k | tailored CV | yes (file) | Reed 57682529 · Applied 15/12/2026 |
+
+| 78 | LinkedIn | ArrowXL by JP Home | IT Project Delivery Manager | Permanent · Wigan hybrid · salary not stated (expectation stated as 60000) | tailored CV 4502645223.pdf | no | LinkedIn 4502645223 · Applied 15/12/2026 · Easy Apply confirmed 'Application submitted' · Q: salary expectations 60000 |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
