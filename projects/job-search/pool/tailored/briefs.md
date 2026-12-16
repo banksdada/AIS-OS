@@ -62,3 +62,4 @@
 - 4500779936 | Senior Technical Project Manager |  | matched: agile, ai, api, automation, discovery, integration, power automate, stakeholder
 - 4500785536 | Project Manager |  | matched: agile, ai, automation, crm, digital transformation, discovery, ecommerce, integration, requirements, salesforce, stakeholder
 - 57687999 | Product Owner | Picture More | matched: acceptance criteria, agile, ai, automation, backlog, business case, discovery, insurance, power automate, product owner, requirements, roadmap, stakeholder, user stories
+- 57664811 | Technical BA | Morgan McKinley | matched: acceptance criteria, agile, ai, automation, backlog, confluence, digital transformation, jira, power automate, process mapping, requirements, rpa, stakeholder, use cases, user stories, visio

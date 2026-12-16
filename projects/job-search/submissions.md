@@ -169,6 +169,8 @@ Clearance: DBS only.
 
 | 95 | Reed | Picture More | Product Owner | Permanent · London hybrid 3 days · £65k-£75k | tailored CV | yes (file) | Reed 57687999 · Applied 16/12/2026 |
 
+| 96 | Reed | Morgan McKinley | Technical BA (AI & Automation) | Permanent · London hybrid · £65,000 per advert text (Reed structured field shows CAD55-65k - discrepancy flagged) | tailored CV | yes (file) | Reed 57664811 · Applied 16/12/2026 (user-shared link) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
