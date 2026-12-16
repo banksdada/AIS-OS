@@ -161,6 +161,8 @@ Clearance: DBS only.
 
 | 91 | LinkedIn | JSS | Business Analyst- Insurance | Permanent · Manchester hybrid · salary not stated (unverified vs £60k floor) | CV submitted: 4495192142.pdf (existing Awaze-tailored CV selected - LinkedIn upload URL failing for new file 4495480586.pdf) | no | LinkedIn 4495480586 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' |
 
+| 92 | Reed | Flexible Solutionz | Senior Business Analyst – Operational Transformation | Permanent · Liverpool hybrid · £60k-£75k | tailored CV | yes (file) | Reed 57610589 · Applied 16/12/2026 · verified 'You applied' on revisit (prior 'expired' skip note was incorrect - job live to 06/01/2027) |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
