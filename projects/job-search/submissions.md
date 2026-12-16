@@ -159,6 +159,8 @@ Clearance: DBS only.
 
 | 90 | LinkedIn | Cathcart Technology | Senior Digital Transformation Manager | Permanent · Remote (predominantly home-based) · £60k-£70k | CV submitted: 4495409104.pdf (McGregor delivery CV selected - LinkedIn upload URL failing for new file) | no | LinkedIn 4492170888 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' |
 
+| 91 | LinkedIn | JSS | Business Analyst- Insurance | Permanent · Manchester hybrid · salary not stated (unverified vs £60k floor) | CV submitted: 4495192142.pdf (existing Awaze-tailored CV selected - LinkedIn upload URL failing for new file 4495480586.pdf) | no | LinkedIn 4495480586 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per

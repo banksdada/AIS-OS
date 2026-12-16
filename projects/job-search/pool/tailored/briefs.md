@@ -57,3 +57,4 @@
 - 4492170888 | Senior Digital Transformation Manager |  | matched: agile, ai, automation, digital transformation, roadmap, stakeholder
 - 4495404309 | Senior Project Manager - ERP Consultancy |  | matched: agile, ai, azure, digital transformation, discovery, insurance, power platform, stakeholder
 - 4499157785 | D365 BC Project Manager |  | matched: agile, azure, azure devops, dynamics 365, jira, stakeholder, workshop
+- 4495480586 | Business Analyst- Insurance |  | matched: acceptance criteria, agile, api, azure, azure devops, backlog, banking, confluence, digital transformation, finance, insurance, integration, jira, power automate, process mapping, regulated, requirements, roadmap, stakeholder, user stories, workshop
