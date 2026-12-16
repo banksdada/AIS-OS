@@ -54,3 +54,6 @@
 - Senior-Business-Analyst | Senior Business Analyst |  | matched: agile, data migration, digital transformation, discovery, healthcare, integration, power automate, prd, requirements, stakeholder, workshop
 - agntx-senior-ba-po | Senior Business Analyst / Product Owner |  | matched: agile, backlog, discovery, product owner, public sector, requirements, stakeholder, user stories
 - 57669485 | Business Analyst Outside IR35 | Cathcart Technology | matched: agile, data mapping, data migration, power automate, requirements, sql, stakeholder
+- 4492170888 | Senior Digital Transformation Manager |  | matched: agile, ai, automation, digital transformation, roadmap, stakeholder
+- 4495404309 | Senior Project Manager - ERP Consultancy |  | matched: agile, ai, azure, digital transformation, discovery, insurance, power platform, stakeholder
+- 4499157785 | D365 BC Project Manager |  | matched: agile, azure, azure devops, dynamics 365, jira, stakeholder, workshop

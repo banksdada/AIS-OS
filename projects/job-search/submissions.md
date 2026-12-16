@@ -153,6 +153,12 @@ Clearance: DBS only.
 
 | 87 | Reed | Cathcart Technology | Business Analyst Outside IR35 (Senior BA, Data & Reporting) | Contract · Liverpool hybrid 2 days · Outside IR35 £395-£400/day, 6 months | tailored CV | yes (file) | Reed 57669485 · Applied 16/12/2026 |
 
+| 88 | LinkedIn | Talent Locker | Senior Project Manager - ERP Consultancy | Permanent · Home-based UK · £90k-£96k + bonus | CV submitted: 4495192142.pdf (Awaze-tailored fallback - LinkedIn upload URL repeatedly failed for 4495404309.pdf) | no | LinkedIn 4495404309 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' · Screening: fixed-price ERP Yes, consultancy experience Yes, £8m programme No |
+
+| 89 | LinkedIn | Nigel Frank International | D365 BC Project Manager | Permanent · Fully remote · up to £75k + bonus | CV submitted: 4499156774.pdf (existing Nigel Frank BC CV selected - LinkedIn upload URL failing for new file) | no | LinkedIn 4499157785 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' · Qs: sponsorship No, BC experience 4 years (profile prefill) |
+
+| 90 | LinkedIn | Cathcart Technology | Senior Digital Transformation Manager | Permanent · Remote (predominantly home-based) · £60k-£70k | CV submitted: 4495409104.pdf (McGregor delivery CV selected - LinkedIn upload URL failing for new file) | no | LinkedIn 4492170888 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
