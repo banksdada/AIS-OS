@@ -151,6 +151,8 @@ Clearance: DBS only.
 
 | 86 | Email | AGNTX (Asher Grindle) | Senior Business Analyst / Product Owner (Central Government) | Contract · Remote-first · 6 months · Inside IR35 £500/day (below £550 inside floor - sent per explicit user instruction) | tailored CV agntx-senior-ba-po.pdf | yes (attached PDF + email body) | Sent 15/12/2026 via SMTP from ro.bot@bankoledada.co.uk to asher@agntx.co.uk, 2 attachments (default From domain rejected by recipient server, resent with ro.bot@ From) |
 
+| 87 | Reed | Cathcart Technology | Business Analyst Outside IR35 (Senior BA, Data & Reporting) | Contract · Liverpool hybrid 2 days · Outside IR35 £395-£400/day, 6 months | tailored CV | yes (file) | Reed 57669485 · Applied 16/12/2026 |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per

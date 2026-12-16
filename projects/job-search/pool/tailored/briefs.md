@@ -53,3 +53,4 @@
 - fruition-ba-leeds | Business Analyst (CRM / Model Office) |  | matched: agile, api, banking, crm, process mapping, regulated, requirements, stakeholder, uat, user stories, workshop
 - Senior-Business-Analyst | Senior Business Analyst |  | matched: agile, data migration, digital transformation, discovery, healthcare, integration, power automate, prd, requirements, stakeholder, workshop
 - agntx-senior-ba-po | Senior Business Analyst / Product Owner |  | matched: agile, backlog, discovery, product owner, public sector, requirements, stakeholder, user stories
+- 57669485 | Business Analyst Outside IR35 | Cathcart Technology | matched: agile, data mapping, data migration, power automate, requirements, sql, stakeholder
