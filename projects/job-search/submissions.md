@@ -117,7 +117,7 @@ Clearance: DBS only.
 
 | 69 | Reed | VIQU IT Recruitment | Data Programme Manager | Permanent · London/Horsham hybrid · £90k-£95k | tailored CV | yes (file) | Reed 57531433 · Applied 15/12/2026 · expiry was 16/12/2026 |
 
-| 70 | Reed | Pontoon | Programme Manager - Technology Transformation | Contract · Reading 1 day/week · £600-£650/day | tailored CV | yes (file) | Reed 57662475 · Applied 15/12/2026 |
+| 70 | Reed | Pontoon | Programme Manager - Technology Transformation | Contract · Reading 1 day/week · £600-£650/day | tailored CV | yes (file) | Reed 57662475 · Applied 15/12/2026 · Adecco AI screening questionnaire completed 16/12/2026 (right-to-work Yes; SAP decommissioning answered honestly as no direct SAP experience, transferable programme/migration experience; Virgin Active milestones, dependencies/MDM, executive reporting Qs answered) |
 
 | 71 | Reed | Nigel Wright Group | Commercial Programme Manager | Contract · Newcastle 2 days onsite · £100k | tailored CV | yes (file) | Reed 57562939 · Applied 15/12/2026 |
 
