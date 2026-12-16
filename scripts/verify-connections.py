@@ -11,6 +11,7 @@ Usage:
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 # Load .env from the repo root if present, so the script works without the
 # caller exporting every variable into the shell environment.
@@ -50,8 +51,14 @@ SCOPES = [
 
 results = []
 
-def record(domain, ok, detail):
-    results.append((domain, ok, detail))
+def record(domain, ok, detail, usable=None):
+    # "ok" = the service responded. "usable" = the connection actually does
+    # what the dashboard claims. They are not the same: a calendar that reads
+    # the service account's own empty calendar, or a HumHub whose REST module
+    # is disabled, both return 200 and still can't do the job.
+    if usable is None:
+        usable = ok
+    results.append((domain, ok, usable, detail))
     status = "OK  " if ok else "FAIL"
     print(f"[{status}] {domain}: {detail}")
 
@@ -105,10 +112,47 @@ def main():
         record("Gmail (customer + communication)", False, f"config error: {e}")
 
     # --- Domain 3: Calendar ---
+    # "API enabled" is not the same as "usable". The service account can always
+    # read its OWN calendar, so a 200 here only proves the API is on — it says
+    # nothing about whether YOUR events are visible. The user's real calendar
+    # appears in calendarList only once it has been shared with aios-bot, so
+    # probe shared calendars (any calendar whose id is not the service
+    # account's own) and list upcoming events on the first one found.
     try:
         s = build('calendar', 'v3', credentials=creds, cache_discovery=False)
-        r = s.calendars().get(calendarId='primary').execute()
-        record("Calendar", True, f"calendar: {r.get('summary','primary')}")
+        lst = s.calendarList().list(maxResults=50).execute()
+        own_id = "aios-bot@aios-credentials.iam.gserviceaccount.com"
+        shared = [c for c in lst.get('items', [])
+                  if c.get('id') != own_id and not c.get('primary')]
+        # Shared calendars do not always appear in calendarList; also probe
+        # the account-holder's primary calendar ID (their Gmail address)
+        # directly - a successful events list proves the share works.
+        cand_ids = [c['id'] for c in shared] + ["bankoledada@gmail.com"]
+        now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        visible = None
+        for cid in dict.fromkeys(cand_ids):
+            if cid == own_id:
+                continue
+            try:
+                ev = s.events().list(calendarId=cid, maxResults=5,
+                                     timeMin=now, singleEvents=True,
+                                     orderBy='startTime').execute()
+            except HttpError:
+                continue
+            cal = next((c for c in shared if c.get('id') == cid), {})
+            try:
+                name = cal.get('summary') or s.calendars().get(calendarId=cid).execute().get('summary', cid)
+            except HttpError:
+                name = cid
+            visible = (name, len(ev.get('items', [])))
+            break
+        if visible:
+            record("Calendar", True,
+                   f"shared calendar visible: {visible[0]} ({visible[1]} event(s) in the next 14 days)")
+        else:
+            record("Calendar", False,
+                   "API enabled but no shared calendar visible — share your "
+                   "real calendar with aios-bot@aios-credentials.iam.gserviceaccount.com")
     except HttpError as e:
         record("Calendar", False, f"{e.status_code} {e._get_reason()[:120]}")
 
@@ -158,9 +202,33 @@ def main():
             record("HumHub (community)", False, f"connection error: {last_error}")
         elif isinstance(body, dict):
             account = body.get('account') or {}
-            record("HumHub (community)", True,
-                   f"auth OK as {body.get('username', HUMHUB_USER)} "
-                   f"({account.get('email', '?')})")
+            # Auth succeeding is not the same as the REST API being enabled.
+            # Probe the endpoints the dashboard actually uses; if they 404,
+            # the admin panel's REST module is off and every downstream call
+            # silently fails. Report that as a failure, not a pass.
+            rest_ok = False
+            for path in ('space/list', 'post/find'):
+                try:
+                    req = urllib.request.Request(HUMHUB_BASE + '/api/v1/' + path,
+                                                 headers=headers)
+                    with urllib.request.urlopen(req, timeout=15) as resp:
+                        json.loads(resp.read().decode())
+                    rest_ok = True
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:
+                        continue
+                except Exception:
+                    pass
+            if rest_ok:
+                record("HumHub (community)", True,
+                       f"REST OK as {body.get('username', HUMHUB_USER)} "
+                       f"({account.get('email', '?')})")
+            else:
+                record("HumHub (community)", False,
+                       f"auth OK as {body.get('username', HUMHUB_USER)} but "
+                       "REST API disabled — enable it in Administration → "
+                       "REST API (space/list and post/find both 404)")
 
     # --- Domain 1: Stripe (read-only restricted key) ---
     stripe_key = os.environ.get('STRIPE_API_KEY', '')
@@ -192,20 +260,24 @@ def main():
         record("TidyCal (meeting intelligence)", False, f"connection error: {e}")
 
     print()
-    ok = sum(1 for _, v, _ in results if v)
+    ok = sum(1 for _, v, _, _ in results if v)
+    usable = sum(1 for _, v, u, _ in results if u)
     fail = len(results) - ok
-    print(f"Verified: {ok}/{len(results)} domains live. Failed: {fail}.")
+    print(f"Verified: {ok}/{len(results)} domains live, {usable}/{len(results)} usable. Failed: {fail}.")
+    for n, v, u, d in results:
+        if v and not u:
+            print(f"  ! {n}: responds but not usable — {d}")
 
     # Machine-readable snapshot for the dashboard. The page renders whatever
     # is here, so adding a domain means adding one probe — the HTML never
     # needs to know the domain list.
-    import datetime
     _out = os.environ.get('VERIFY_OUTPUT', os.path.join(_REPO_ROOT, 'data', 'dashboard-domains.json'))
     os.makedirs(os.path.dirname(_out), exist_ok=True)
     with open(_out, 'w') as _f:
-        json.dump({'checkedAt': datetime.datetime.now().isoformat(timespec='seconds'),
+        json.dump({'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                    'ok': ok, 'total': len(results),
-                   'domains': [{'name': n, 'ok': v, 'detail': d} for n, v, d in results]},
+                   'domains': [{'name': n, 'ok': v, 'usable': u, 'detail': d}
+                               for n, v, u, d in results]},
                   _f, indent=2)
     print(f"Snapshot written to {_out}")
 
