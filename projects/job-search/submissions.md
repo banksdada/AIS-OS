@@ -163,6 +163,10 @@ Clearance: DBS only.
 
 | 92 | Reed | Flexible Solutionz | Senior Business Analyst – Operational Transformation | Permanent · Liverpool hybrid · £60k-£75k | tailored CV | yes (file) | Reed 57610589 · Applied 16/12/2026 · verified 'You applied' on revisit (prior 'expired' skip note was incorrect - job live to 06/01/2027) |
 
+| 93 | LinkedIn | MRJ Recruitment | Senior Technical Project Manager (Senior Project Delivery Manager, Fintech SaaS) | Permanent · Manchester 1 day/week · £70k-£80k + bonus | tailored CV 4500779936.pdf (uploaded successfully) | no | LinkedIn 4500779936 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' · Q: end-to-end software/AI projects in SaaS Yes |
+
+| 94 | LinkedIn | Awaze | Project Manager – Customer Experience, AI & Transformation | Permanent · Manchester hybrid · salary not stated (unverified vs £60k floor) | tailored CV 4500785536.pdf (uploaded successfully) | no | LinkedIn 4500785536 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' · Second Awaze application (distinct PM role vs BA #45); MRJ Senior PM listing skipped as same role via agency |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per

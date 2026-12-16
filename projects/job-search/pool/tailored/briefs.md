@@ -59,3 +59,5 @@
 - 4499157785 | D365 BC Project Manager |  | matched: agile, azure, azure devops, dynamics 365, jira, stakeholder, workshop
 - 4495480586 | Business Analyst- Insurance |  | matched: acceptance criteria, agile, api, azure, azure devops, backlog, banking, confluence, digital transformation, finance, insurance, integration, jira, power automate, process mapping, regulated, requirements, roadmap, stakeholder, user stories, workshop
 - 57610589 | Senior Business Analyst  Operational Transformation | Flexible Solutionz | matched: agile, automation, azure, azure devops, banking, digital transformation, discovery, healthcare, insurance, jira, m365, miro, power automate, power platform, regulated, requirements, sql, stakeholder, uat, workshop
+- 4500779936 | Senior Technical Project Manager |  | matched: agile, ai, api, automation, discovery, integration, power automate, stakeholder
+- 4500785536 | Project Manager |  | matched: agile, ai, automation, crm, digital transformation, discovery, ecommerce, integration, requirements, salesforce, stakeholder
