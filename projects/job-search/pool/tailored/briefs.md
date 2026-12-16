@@ -61,3 +61,4 @@
 - 57610589 | Senior Business Analyst  Operational Transformation | Flexible Solutionz | matched: agile, automation, azure, azure devops, banking, digital transformation, discovery, healthcare, insurance, jira, m365, miro, power automate, power platform, regulated, requirements, sql, stakeholder, uat, workshop
 - 4500779936 | Senior Technical Project Manager |  | matched: agile, ai, api, automation, discovery, integration, power automate, stakeholder
 - 4500785536 | Project Manager |  | matched: agile, ai, automation, crm, digital transformation, discovery, ecommerce, integration, requirements, salesforce, stakeholder
+- 57687999 | Product Owner | Picture More | matched: acceptance criteria, agile, ai, automation, backlog, business case, discovery, insurance, power automate, product owner, requirements, roadmap, stakeholder, user stories

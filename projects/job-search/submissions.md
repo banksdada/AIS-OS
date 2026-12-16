@@ -167,6 +167,8 @@ Clearance: DBS only.
 
 | 94 | LinkedIn | Awaze | Project Manager – Customer Experience, AI & Transformation | Permanent · Manchester hybrid · salary not stated (unverified vs £60k floor) | tailored CV 4500785536.pdf (uploaded successfully) | no | LinkedIn 4500785536 · Applied 16/12/2026 · Easy Apply confirmed 'Application submitted' · Second Awaze application (distinct PM role vs BA #45); MRJ Senior PM listing skipped as same role via agency |
 
+| 95 | Reed | Picture More | Product Owner | Permanent · London hybrid 3 days · £65k-£75k | tailored CV | yes (file) | Reed 57687999 · Applied 16/12/2026 |
+
 ## Open issues
 
 - **#7 pay conflict:** JD says £500-£675/day, rendered header says £500 per
