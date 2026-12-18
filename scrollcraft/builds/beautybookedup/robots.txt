@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beautybookedup.co.uk/sitemap.xml

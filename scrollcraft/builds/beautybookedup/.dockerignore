@@ -16,3 +16,6 @@ SCORE.md
 .git/
 .env
 *.md
+
+blog-src/
+*.py
