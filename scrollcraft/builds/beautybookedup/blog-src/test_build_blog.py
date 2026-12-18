@@ -105,6 +105,10 @@ class Output(unittest.TestCase):
         a, c = good(), copy.deepcopy(good()); c["slug"] = "other"
         self.assertEqual(a["keyword"], c["keyword"])
 
+    def test_index_lists_new_posts_before_the_older_november_post(self):
+        page = b.render_index([good()])
+        self.assertLess(page.index("/blog/test-post.html"), page.index("/blog.html"))
+
     def test_real_posts_all_pass(self):
         b.load_all()
 

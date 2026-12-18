@@ -234,10 +234,10 @@ def render_index(posts):
 <main class="doc">
   <h1>Free tips for beauty businesses</h1>
   <p class="lede">Practical ideas for getting found, getting booked and saving time. Newest first.</p>
+{items}
   <h2><a href="/blog.html">How to fill your diary without living on your phone</a></h2>
   <p class="meta">25 November 2026</p>
   <p>Seven practical steps for beauty businesses in Wigan and Manchester.</p>
-{items}
   <footer>
     <p>Beauty Booked Up · Wigan, Manchester and the North West</p>
     <p><a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookies</a> · <a href="/terms.html">Terms</a></p>
