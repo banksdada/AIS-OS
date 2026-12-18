@@ -109,6 +109,12 @@ class Output(unittest.TestCase):
         page = b.render_index([good()])
         self.assertLess(page.index("/blog/test-post.html"), page.index("/blog.html"))
 
+    def test_no_visible_dates_but_search_date_kept(self):
+        page = b.render_post(good()); idx = b.render_index([good()])
+        self.assertNotIn("December 2026", page); self.assertNotIn("December 2026", idx)
+        self.assertNotIn("November 2026", idx)
+        self.assertIn('"datePublished": "2026-12-01"', page)
+
     def test_real_posts_all_pass(self):
         b.load_all()
 

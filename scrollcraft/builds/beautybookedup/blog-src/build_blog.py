@@ -144,7 +144,6 @@ def render_post(p):
         src_html = "  <h2>Sources</h2>\n  <ul>" + "".join(
             f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener noreferrer">{e(s["title"])}</a></li>'
             for s in p["sources"]) + "</ul>"
-    nice = datetime.strptime(p["date"], "%Y-%m-%d").strftime("%-d %B %Y")
     article_ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"],
                   "datePublished": p["date"], "dateModified": p["date"],
                   "author": {"@type": "Organization", "name": "Beauty Booked Up"},
@@ -178,7 +177,7 @@ def render_post(p):
   <a class="bar-cta" href="{CTA_URL}" target="_blank" rel="noopener noreferrer">Book a free call</a>
 </header>
 <main class="doc">
-  <p class="meta"><a href="/blog/index.html">All tips</a> · {nice} · {e(BYLINE)}</p>
+  <p class="meta"><a href="/blog/index.html">All tips</a> · {e(BYLINE)}</p>
   <h1>{e(p['title'])}</h1>
   <p class="lede">{e(p['intro'])}</p>
 
@@ -211,7 +210,6 @@ def render_post(p):
 def render_index(posts):
     items = "\n".join(
         f'  <h2><a href="/blog/{p["slug"]}.html">{e(p["title"])}</a></h2>\n'
-        f'  <p class="meta">{datetime.strptime(p["date"], "%Y-%m-%d").strftime("%-d %B %Y")}</p>\n'
         f'  <p>{e(p["description"])}</p>' for p in posts)
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -236,7 +234,6 @@ def render_index(posts):
   <p class="lede">Practical ideas for getting found, getting booked and saving time. Newest first.</p>
 {items}
   <h2><a href="/blog.html">How to fill your diary without living on your phone</a></h2>
-  <p class="meta">25 November 2026</p>
   <p>Seven practical steps for beauty businesses in Wigan and Manchester.</p>
   <footer>
     <p>Beauty Booked Up · Wigan, Manchester and the North West</p>
