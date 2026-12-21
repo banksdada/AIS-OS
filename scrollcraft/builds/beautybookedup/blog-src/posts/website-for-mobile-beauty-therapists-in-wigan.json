@@ -1,0 +1,105 @@
+{
+  "slug": "website-for-mobile-beauty-therapists-in-wigan",
+  "title": "A website for mobile beauty therapists in Wigan: what to include",
+  "description": "What to put on your website when you travel to clients in Wigan: areas covered, visit details, booking, Google and the council rules to check.",
+  "keyword": "website for mobile beauty therapists in Wigan",
+  "date": "2026-12-21",
+  "intro": "A website for mobile beauty therapists in Wigan has a different job from a salon website. There is no shop front for people to walk past, so your page has to show what you do, where you will travel and how a visit works. A new client is inviting you into their home, so they will want to feel sure before they book. Here is what to include, written for beginners.",
+  "sections": [
+    {
+      "heading": "Say that you are mobile, straight away",
+      "paragraphs": [
+        "The first thing on the page should make it clear that you come to the client. A line such as mobile beauty therapist covering Wigan, followed by your main treatments and a booking button, saves people from guessing whether they need to travel to you.",
+        "Google's starter guide for website owners suggests thinking about the words people might search for. Use the ones your clients say, such as mobile nails or lashes at home, but only for services you really offer. The same guide describes a good page title as clear, concise and accurate, and says it can include your location and what the page offers."
+      ]
+    },
+    {
+      "heading": "List the areas you cover",
+      "paragraphs": [
+        "Write out the towns, neighbourhoods or postcode areas you will visit. This stops messages from people who are too far away and reassures those who are close. If you charge for travel or only visit some places on certain days, say so before the client books.",
+        "You do not need to publish your home address to do this. A short list of areas, an email address and a booking link tell clients what they need."
+      ]
+    },
+    {
+      "heading": "Explain what happens at a home visit",
+      "paragraphs": [
+        "Mobile treatments raise practical questions that a salon client never has to ask. Answering them on the page means fewer back-and-forth messages and fewer surprises when you arrive.",
+        "A short section headed something like Before your visit works well. Keep it friendly and specific."
+      ],
+      "bullets": [
+        "How much space you need, and whether you need a table or chair",
+        "Whether you need a power socket or running water",
+        "How long each treatment takes, including setting up",
+        "Parking: what the client should tell you in advance",
+        "How to cancel or move a booking",
+        "Anything you need to know about pets or children at home"
+      ]
+    },
+    {
+      "heading": "Make booking easy on a phone",
+      "paragraphs": [
+        "Check your site on a phone before anything else. Google says it uses the mobile version of a site for indexing and ranking, so the phone version should contain the same content as the desktop one.",
+        "Offer one clear way to book and put it near the top. For mobile work, the booking form also needs to collect the visit address and leave you time to travel between appointments.",
+        "GOV.UK guidance on selling online says customers should be able to see a description of the service, the total price or how it is worked out, how they can pay and the steps involved in ordering. It also says to give your email address and to confirm the order, for example by email. These points are general information, so check the full guidance for your own setup."
+      ]
+    },
+    {
+      "heading": "Set up Google as a service-area business",
+      "paragraphs": [
+        "A Google Business Profile can help local people find you. Google's help pages say that if you do not serve customers at your business address, you should remove the address from your profile.",
+        "Instead, you add the places you serve, by town, postcode or another type of area. You can set up to 20 service areas, but you cannot draw a distance circle. Google also says the overall area should not stretch more than about two hours' driving time from your base. Keep the areas on your profile and your website the same."
+      ]
+    },
+    {
+      "heading": "Check the Wigan Council rules for your treatments",
+      "paragraphs": [
+        "Some treatments need council registration. Wigan Council lists acupuncture, cosmetic piercing including ear piercing, electrolysis, and semi-permanent skin colouring such as microblading, and tattooing. It says both the practitioner and the premises must be registered before you begin.",
+        "This matters if you are mobile. The council's question and answer sheet says the law does not allow a wholly mobile business to carry out these treatments. It says a person working from registered premises may occasionally visit clients who ask. Do not advertise these treatments as a home service until you have checked your position with the council.",
+        "Other treatments are not on that list, but that does not settle every requirement. This is general information, not legal advice."
+      ]
+    },
+    {
+      "heading": "Show your own work and keep it current",
+      "paragraphs": [
+        "Use clear photos of results you have created, with permission from the client, and name the treatment under each one. A photo of your kit set up neatly can also help people picture the visit. Once a month, check that your areas, prices, photos and booking link are still right.",
+        "If you would rather spend that time on appointments, Beauty Booked Up helps beauty businesses with websites, booking systems and calendar management."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I put my home address on my website?",
+      "a": "Clients do not need it to choose you if you only work at their homes, and Google says to remove the address from your Business Profile if you do not serve customers there. Listing the areas you cover is usually more useful."
+    },
+    {
+      "q": "Is a social media page enough for a mobile beautician?",
+      "a": "It is a good place to show your work. A website adds one page you control, where areas, treatments, visit details and booking sit together."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Central: SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "title": "Google Search Central: Mobile-first indexing best practices",
+      "url": "https://developers.google.com/search/mobile-sites/faq"
+    },
+    {
+      "title": "GOV.UK: Online and distance selling, online selling",
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling"
+    },
+    {
+      "title": "Google Business Profile Help: Manage your service areas",
+      "url": "https://support.google.com/business/answer/9157481?hl=en-GB"
+    },
+    {
+      "title": "Wigan Council: Personal treatment registrations",
+      "url": "https://www.wigan.gov.uk/Business/Licensing-Permits-Registrations/Business-and-Trading/Personal-treatment-registrations.aspx"
+    },
+    {
+      "title": "Wigan Council: Treatment registration questions and answers (PDF)",
+      "url": "https://www.wigan.gov.uk/Docs/PDF/Business/Licensing-Permits-Registrations/TRFAQ.pdf"
+    }
+  ]
+}
