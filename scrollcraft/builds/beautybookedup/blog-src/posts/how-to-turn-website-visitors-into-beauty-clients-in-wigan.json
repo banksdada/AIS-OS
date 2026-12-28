@@ -1,0 +1,98 @@
+{
+  "slug": "how-to-turn-website-visitors-into-beauty-clients-in-wigan",
+  "title": "How to turn website visitors into beauty clients in Wigan",
+  "description": "Simple steps to help people who visit your beauty website in Wigan book with you: a clear first screen, a fast phone page and one obvious booking link.",
+  "keyword": "how to turn website visitors into beauty clients in Wigan",
+  "date": "2026-12-28",
+  "intro": "Getting people to your website is only half the job. This guide explains how to turn website visitors into beauty clients in Wigan by making it easy for them to understand what you offer and book without having to ask. You do not need technical skills. Most of the changes are about clear wording, a page that works well on a phone and one obvious way to book. Each step below is written for someone who has never worked on a website before.",
+  "sections": [
+    {
+      "heading": "Think about what a visitor is trying to do",
+      "paragraphs": [
+        "Picture someone in Wigan who has just found you through Instagram or a search. They want quick answers to three questions: what do you do, what does it cost and how do I book. If they have to hunt for any of these, many will simply go back and try another salon.",
+        "Google's SEO starter guide says its aim includes helping people decide whether they should visit a site. The same thinking works once they arrive. Your site should help them decide to book, not make them work it out."
+      ],
+      "bullets": [
+        "What do you offer? Put your main treatments near the top of the home page.",
+        "Is it for me? Say where you work in Wigan or whether you travel to clients.",
+        "How do I book? Show one clear booking button."
+      ]
+    },
+    {
+      "heading": "Write for people first",
+      "paragraphs": [
+        "Google's guidance says content should be helpful, reliable and people-first. It also says to break up long content into paragraphs and sections and to use headings to help people find their way around a page.",
+        "For a beauty business that means short descriptions of each treatment in plain words. Say what happens in the appointment, roughly how long it takes and who it suits. Use a heading for each treatment so a visitor can scan down the page on their phone."
+      ]
+    },
+    {
+      "heading": "Make the page quick and steady on a phone",
+      "paragraphs": [
+        "Many of your visitors will be on a phone, possibly while out and about. Google describes a set of measures called Core Web Vitals that look at real-world user experience. Its guidance says the main content should appear within 2.5 seconds of the page starting to load, the page should respond to a tap in under 200 milliseconds, and the layout should not jump around while it loads.",
+        "You do not have to measure these yourself. The practical lesson is that very large photos, pop-ups and lots of extras can make a page slow and annoying. Google also warns that adverts or pop-up screens should not make a site difficult to use, so keep pop-ups off your booking journey.",
+        "Test it yourself. Open your site on your own phone using mobile data rather than home wifi and see how long it takes before you can read the page and tap the booking button."
+      ]
+    },
+    {
+      "heading": "Give people one obvious way to book",
+      "paragraphs": [
+        "A visitor who is ready to book should never have to wonder what to do next. Choose one booking link and use the same one on your website, your Instagram bio and your Google Business Profile.",
+        "Google's help pages explain that you can add links to your Business Profile, including one to book an appointment, by entering the web address you want the button to open. If you have more than one link, you can set one as your preferred link. You can add up to 10 links per category.",
+        "Be aware that Google says performance data is not available for custom links that you add yourself, and that if you book through a provider, the provider might charge you. Check a provider's terms before you sign up."
+      ]
+    },
+    {
+      "heading": "Link your pages together sensibly",
+      "paragraphs": [
+        "Google describes links as a great way to connect people to other parts of your site. Make good use of them. At the end of each treatment description, add a short link such as Book this treatment that takes the visitor straight to your booking page.",
+        "Use words that say where the link goes. A link that says see lash prices tells the visitor what to expect far better than the words click here."
+      ]
+    },
+    {
+      "heading": "Show that you are real",
+      "paragraphs": [
+        "People book with people they trust. Use photos of your own work and your own space, a short line about who you are and clear contact details. Only show reviews or comments from clients who have agreed to you sharing them, and never make anything up.",
+        "Keep prices, opening times and treatment lists up to date. Google's guidance says to keep content current or remove it when it is no longer relevant, which is a good habit for a small business site."
+      ]
+    },
+    {
+      "heading": "Check it once a month",
+      "paragraphs": [
+        "Pick a regular day to act as a new client. Start from your Instagram link, find a treatment, then try to book on your phone. Note anything that is slow, confusing or broken and fix one thing at a time.",
+        "If you would rather spend your time with clients, Beauty Booked Up helps beauty businesses in Wigan and Manchester with websites and booking systems, so more of the people who visit end up in your diary."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many pages does my beauty website need to get bookings?",
+      "a": "There is no set number. A home page, a treatments and prices page, a gallery of your own work and a booking or contact page cover what most new clients want to know."
+    },
+    {
+      "q": "Should I put my booking link on Google as well as my website?",
+      "a": "Using the same booking link everywhere makes things simple for clients. Google's help pages explain how to add a booking link to your Business Profile and set a preferred link if you have more than one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Central: SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "title": "Google Search Central: Understanding Core Web Vitals and Google Search results",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    },
+    {
+      "title": "web.dev: Web Vitals",
+      "url": "https://web.dev/articles/vitals"
+    },
+    {
+      "title": "Google Business Profile Help: Manage your local business links",
+      "url": "https://support.google.com/business/answer/6218037"
+    },
+    {
+      "title": "Google Business Profile Help: Set up bookings through a provider",
+      "url": "https://support.google.com/business/answer/7475773"
+    }
+  ]
+}
