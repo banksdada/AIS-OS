@@ -1,0 +1,98 @@
+{
+  "slug": "website-copy-for-beauticians-in-wigan",
+  "title": "Website copy for beauticians in Wigan: a simple guide",
+  "description": "How to write website copy for beauticians in Wigan: plain service descriptions, clear headings, useful page titles and a clear booking step.",
+  "keyword": "website copy for beauticians in Wigan",
+  "date": "2027-01-01",
+  "intro": "Website copy for beauticians in Wigan does not need to be clever. It needs to answer the questions a new client has before she books: what do you do, what will it be like, where are you and how do I get an appointment? This guide walks through the words on your site, section by section, so you can write or tidy them up without any marketing jargon.",
+  "sections": [
+    {
+      "heading": "Start with what a client wants to know",
+      "paragraphs": [
+        "Before you write a word, picture the person reading. She might have found you on Instagram, or searched on her phone for a treatment near her. She wants to decide quickly and feel sure she is in the right place.",
+        "Google's guidance on helpful content asks whether readers will leave feeling they have learned enough to reach their goal. For a beauty client, the goal is usually simple: pick a treatment and book it. Good copy clears the way to that."
+      ],
+      "bullets": [
+        "What you offer, in the words a client would use",
+        "How long each treatment takes",
+        "What the appointment is like, step by step",
+        "Where you work, such as a salon, a home studio or mobile visits",
+        "How to book, with a button that is easy to spot"
+      ]
+    },
+    {
+      "heading": "Use the words your clients actually use",
+      "paragraphs": [
+        "Google's SEO starter guide suggests thinking about the words a user might search for, and notes that beginners and experts can use different terms for the same thing. Its example is someone searching for \"cheese board\" rather than \"charcuterie\".",
+        "Beauty works the same way. You may say \"lash lamination\" or \"structured manicure\", but a new client might just type \"eyelashes Wigan\" or \"gel nails near me\". Where you use a technical name, add a short plain explanation next to it. You do not need every possible variation. The same guide says Google can understand how a page relates to many different searches."
+      ]
+    },
+    {
+      "heading": "Write each service in plain English",
+      "paragraphs": [
+        "For each treatment, a few short sentences is plenty. Say what it is, who it suits, how long it takes and what to expect afterwards. If there is something a client should do before she arrives, such as coming with clean, bare skin or bringing a photo for inspiration, say so.",
+        "Avoid long lists of the same words repeated in different orders. Google's starter guide warns that excessively repeating the same words, even in variations, is tiring for readers. Write the way you would explain it across the treatment bed."
+      ]
+    },
+    {
+      "heading": "Use headings to help people find their way",
+      "paragraphs": [
+        "Most people skim on a phone. Google advises breaking long content into paragraphs and sections and using headings to help people navigate a page. Give each part of your site a clear heading such as Treatments, Prices, About me and How to book.",
+        "Headings also help anyone using a screen reader, because they can move from one heading to the next. Keep them in a sensible order and do not overdo it. A page with a heading on every line is harder to read, not easier."
+      ]
+    },
+    {
+      "heading": "Write a page title and description that say what the page is",
+      "paragraphs": [
+        "The title of each page is what often appears as the clickable link in Google. Google's guidance says titles should be descriptive and concise, and it advises against vague labels like \"Home\". It also advises against repeating words and phrases, and says every page should have its own title rather than the same one copied across the site.",
+        "A simple pattern works well: what the page is, then your business name. For example, a page about lashes might be titled with the treatment, the area and your name. The short description that can appear under the link should summarise the page in a way that interests a reader. Google says identical descriptions on every page are not helpful, so write one for each page."
+      ]
+    },
+    {
+      "heading": "Show that it is really you",
+      "paragraphs": [
+        "Google's helpful content guidance asks whether content shows first-hand experience and depth of knowledge, and whether clear sourcing or an About page helps people trust it. For you, that is your strength. Say how long you have been working, what you enjoy doing and what training you have, only where it is true and you can show it.",
+        "Add a short description to each photo of your work, and place it near the text it relates to. Google's starter guide notes that text near an image helps it understand what the image is about. Real photos and real descriptions will always feel more believable than generic wording."
+      ]
+    },
+    {
+      "heading": "Finish with one clear next step",
+      "paragraphs": [
+        "Every page should end by telling the client what to do next. Use plain action words like \"Book your appointment\" and make sure the button works on a phone. Repeat it at the bottom of longer pages so nobody has to scroll back up.",
+        "Once a month, read your copy out loud. Check the prices, hours and treatments are still right, and fix any spelling mistakes. Google's helpful content guidance lists sloppy or hastily produced content and spelling problems among the things to avoid. If you would rather spend that time with clients, Beauty Booked Up helps beauty businesses in Wigan and Manchester with websites and booking systems."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should my website copy be?",
+      "a": "As long as it needs to be to answer a client's questions, and no longer. Google says it does not have a preferred word count, so there is no magic number to aim for."
+    },
+    {
+      "q": "Do I need to repeat my keyword many times?",
+      "a": "No. Write naturally and use the words your clients use. Google's guidance says repeating the same words over and over is tiring for readers."
+    },
+    {
+      "q": "Should every page have a different title?",
+      "a": "Yes. Google advises giving each page its own descriptive title rather than the same one on every page."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Central: Creating helpful, reliable, people-first content",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+      "title": "Google Search Central: SEO starter guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "title": "Google Search Central: Influencing your title links in search results",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+    },
+    {
+      "title": "Google Search Central: Control your snippets in search results",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+    }
+  ]
+}
